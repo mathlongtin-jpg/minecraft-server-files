@@ -65,6 +65,8 @@ mods/voxy-server-side-fabric-0.24.1+26.3.jar
 mods/weatherglass-0.6.2-26.3-fabric.jar
 mods/yet_another_config_lib_v3-3.9.12+26.3-fabric.jar
 resourcepacks/Better_Crops_v3.zip
+resourcepacks/FA_All_Extensions-v1.10.3.zip
+resourcepacks/FA_Classic_Horses-v1.6.2.zip
 resourcepacks/Fluid_and_Foolish-1.0.1.zip
 resourcepacks/FreshAnimations_v1.11.2.zip
 resourcepacks/Nature X 26.0.1.zip
