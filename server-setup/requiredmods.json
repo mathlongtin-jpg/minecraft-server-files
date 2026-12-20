@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "mode": "STRICT",
+  "allowMods": [],
+  "denyMods": [],
+  "requiredMods": [
+    "fabric-api",
+    "isleofberk",
+    "naturalist",
+    "eternalnether",
+    "diagonalfences",
+    "diagonalwalls",
+    "diagonalwindows",
+    "armorstatues",
+    "havingablast",
+    "vehicleupgrade",
+    "travelers_lantern",
+    "streamsreflowing",
+    "touch_n_motion"
+  ],
+  "allowExtraMods": true,
+  "allowIncorrectMods": false,
+  "kickWithoutMod": true,
+  "matchServerVersions": true,
+  "ignoreVersionMods": [],
+  "packVersion": "",
+  "helpMessage": "Run the mod pack installer again to fix this:\nmathlongtin-jpg.github.io/minecraft-server-files",
+  "missingModMessage": "You need this server's mod pack to join.\n\nGet the installer here:\nmathlongtin-jpg.github.io/minecraft-server-files\n\nor in our Discord: discord.gg/E8DnTQgzem",
+  "notWhitelistedMessage": "You're not whitelisted yet.\n\nJoin our Discord: discord.gg/E8DnTQgzem\nthen click \"Request whitelist\" in #whitelist-requests.\nYou can join as soon as it's approved."
+}
