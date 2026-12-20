@@ -7,7 +7,6 @@ mods/LivingWind-Fabric-26.3.x-v1.5.1.1.jar
 mods/MouseTweaks-fabric-mc26.3-2.31.jar
 mods/ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar
 mods/StreamsReflowing-26.3-fabric-2.17.5.jar
-mods/Voxy SeedGen 0.3.1 26.3 Fabric.jar
 mods/afk-cinematics-2.11.26+mc26.3.jar
 mods/armorstatues-v26.3.0-mc26.3.x+fabric.jar
 mods/bookshelfinspector-fabric-2.4+26.3.jar
@@ -58,6 +57,7 @@ mods/tweakeroo-fabric-26.3-0.30.2.jar
 mods/vehicleupgrade-v26.3.0-mc26.3.x+fabric.jar
 mods/visualworkbench-v26.3.0-mc26.3.x+fabric.jar
 mods/voxy-0.2.21-beta.jar
+mods/voxy-server-side-fabric-0.24.1+26.3.jar
 mods/weatherglass-0.6.2-26.3-fabric.jar
 resourcepacks/Fluid_and_Foolish-1.0.1.zip
 resourcepacks/Nature X 26.0.1.zip
