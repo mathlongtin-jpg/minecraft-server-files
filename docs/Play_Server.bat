@@ -345,6 +345,70 @@ if ($packOrder.Count -gt 0) {
     for ($i = $ours.Count - 1; $i -ge 0; $i--) { Write-Host "     $($ours[$i].Substring(5))" -ForegroundColor Gray }
 }
 
+# --- STEP 5: ADD THE SERVER TO THE MULTIPLAYER LIST AND SHOW ITS ADDRESS ---
+# ServerInfo.txt in the repo holds "Name:" and "Address:", so the address can change without a new installer.
+function Get-NbtString([string]$s) {
+    $b = [System.Text.Encoding]::UTF8.GetBytes($s)
+    return [byte[]](@([byte](($b.Length -shr 8) -band 0xFF), [byte]($b.Length -band 0xFF)) + $b)
+}
+function Add-ServerEntry($datPath, $name, $addr) {
+    # servers.dat is uncompressed NBT: a root compound holding the list "servers" of {name, ip} compounds.
+    $entry = [byte[]](@(8) + (Get-NbtString "name") + (Get-NbtString $name) + @(8) + (Get-NbtString "ip") + (Get-NbtString $addr) + @(0))
+    $header = [byte[]](@(0x0A, 0, 0, 0x09) + (Get-NbtString "servers"))
+    if (-not (Test-Path $datPath)) {
+        [System.IO.File]::WriteAllBytes($datPath, [byte[]]($header + @(0x0A, 0, 0, 0, 1) + $entry + @(0)))
+        return "added"
+    }
+    $data = [System.IO.File]::ReadAllBytes($datPath)
+    if ([System.Text.Encoding]::UTF8.GetString($data).Contains($addr)) { return "present" }
+    $h = $header.Length
+    if ($data.Length -lt $h + 6) { return "unknown" }
+    for ($i = 0; $i -lt $h; $i++) { if ($data[$i] -ne $header[$i]) { return "unknown" } }
+    $type = $data[$h]
+    $count = ([int]$data[$h + 1] -shl 24) -bor ([int]$data[$h + 2] -shl 16) -bor ([int]$data[$h + 3] -shl 8) -bor [int]$data[$h + 4]
+    if ($type -ne 0x0A -and -not ($type -eq 0 -and $count -eq 0)) { return "unknown" }
+    $count++
+    $new = New-Object System.Collections.Generic.List[byte]
+    $new.AddRange([byte[]]$data[0..($h - 1)])
+    $new.Add(0x0A)
+    $new.AddRange([byte[]]@([byte](($count -shr 24) -band 0xFF), [byte](($count -shr 16) -band 0xFF), [byte](($count -shr 8) -band 0xFF), [byte]($count -band 0xFF)))
+    $new.AddRange($entry)
+    $new.AddRange([byte[]]$data[($h + 5)..($data.Length - 1)])
+    Copy-Item $datPath "$datPath.bak" -Force
+    [System.IO.File]::WriteAllBytes($datPath, $new.ToArray())
+    return "added"
+}
+
+$srvName = "Minecraft Server"; $srvAddr = ""
+try {
+    $infoRaw = (Invoke-WebRequest -Uri "$repoRawUrl/ServerInfo.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
+    foreach ($l in ($infoRaw -split "`n")) {
+        $l = $l.Trim()
+        if ($l -like "Name:*") { $srvName = $l.Substring(5).Trim() }
+        elseif ($l -like "Address:*") { $srvAddr = $l.Substring(8).Trim() }
+    }
+} catch { }
+
+if ($srvAddr -ne "") {
+    # Minecraft rewrites servers.dat while it runs, so it must be closed first.
+    $mcOpen = Get-Process -Name java, javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+    if ($mcOpen) {
+        Write-Host "`n [!] Minecraft is open. Close it so the server can be added to your list." -ForegroundColor Yellow
+        Read-Host "   Press Enter once Minecraft is closed"
+    }
+    $result = "unknown"
+    try { $result = Add-ServerEntry "$mcPath\servers.dat" $srvName $srvAddr } catch { $result = "unknown" }
+    if ($result -eq "added") { Write-Host "`n [OK] '$srvName' added to the top of your Multiplayer server list." -ForegroundColor Green }
+    elseif ($result -eq "present") { Write-Host "`n [OK] The server is already in your Multiplayer list." -ForegroundColor Green }
+    else { Write-Host "`n [!] Couldn't add the server to your list automatically; add it by hand with the address below." -ForegroundColor Yellow }
+
+    Write-Host ""
+    Write-Host "============================================================" -ForegroundColor Cyan
+    Write-Host "  SERVER ADDRESS:  $srvAddr" -ForegroundColor White
+    Write-Host "  Play with the fabric-loader-0.20.1-26.3 profile." -ForegroundColor Gray
+    Write-Host "============================================================" -ForegroundColor Cyan
+}
+
 echo ""
 Write-Host "------------------------------------------------------------" -ForegroundColor Green
 Write-Host " PROCESS COMPLETE. " -ForegroundColor Green

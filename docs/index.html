@@ -26,37 +26,21 @@
 <body>
 <main>
   <h1>Join the server</h1>
-  <p class="lede">Couldn't connect? The server needs its mod pack on your computer, and you need to be on the whitelist. Both take a couple of minutes.</p>
+  <p class="lede">You're approved. Install the mod pack below; when the installer finishes it shows the server address and adds the server to your Multiplayer list.</p>
 
   <section id="mods">
-    <h2>1. Install the mod pack (Windows)</h2>
+    <h2>Install the mod pack (Windows)</h2>
     <a class="btn" href="Play_Server.bat" download="Play_Server.bat">Download the installer</a>
     <ol>
       <li>Close Minecraft if it's open.</li>
       <li>Double-click <code>Play_Server.bat</code>. If Windows shows "Windows protected your PC", click <strong>More info</strong> and then <strong>Run anyway</strong>.</li>
       <li>Answer <strong>Y</strong> to each question. It installs Fabric, downloads the mods, resource packs and shaders, removes mods that don't belong, and turns on the resource packs in the right order.</li>
-      <li>Open the Minecraft Launcher, pick the <code>fabric-loader-0.20.1-26.3</code> profile, and press Play.</li>
+      <li>At the end, the installer shows the server address and adds the server to the top of your Multiplayer list.</li>
+      <li>Open the Minecraft Launcher, pick the <code>fabric-loader-0.20.1-26.3</code> profile, press Play, and join from Multiplayer.</li>
     </ol>
     <p class="note">Run the installer again any time the server's mods change. It only downloads what's new.</p>
   </section>
 
-  <section id="whitelist">
-    <h2>2. Ask to be whitelisted</h2>
-    <p id="discord-ready" hidden>Join the Discord, then click <strong>Request whitelist</strong> and type your Minecraft name. You'll be let in as soon as it's approved.</p>
-    <a id="discord-link" class="btn" href="#" hidden>Join the Discord</a>
-    <p id="discord-pending" class="muted">Ask the server owner for the Discord invite, then click <strong>Request whitelist</strong> there and type your Minecraft name.</p>
-  </section>
 </main>
-<script>
-  // Set the Discord invite here once it exists, e.g. "https://discord.gg/abc123".
-  const DISCORD_INVITE = "https://discord.gg/E8DnTQgzem";
-  if (DISCORD_INVITE) {
-    const link = document.getElementById("discord-link");
-    link.href = DISCORD_INVITE;
-    link.hidden = false;
-    document.getElementById("discord-ready").hidden = false;
-    document.getElementById("discord-pending").hidden = true;
-  }
-</script>
 </body>
 </html>

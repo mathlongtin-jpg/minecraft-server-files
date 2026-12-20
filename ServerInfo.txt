@@ -1,0 +1,2 @@
+Name:Minecraft Server
+Address:mymcserver.playit.plus
