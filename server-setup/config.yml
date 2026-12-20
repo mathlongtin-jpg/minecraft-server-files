@@ -81,10 +81,10 @@ whitelist:
   enabled: true
 
   # Should this plugin give someone that is whitelisted a special role
-  giveRoleOnWhitelist: false
+  giveRoleOnWhitelist: true
   # The role to give a player when he is whitelisted (only if giveRoleOnWhitelist=true)
   # Enable developer options to get the role ID easily from the discord server settings:
-  whitelistedRoleID: ""
+  whitelistedRoleID: "1584131548146438164"
 
   onAccept:
     enabled: true
@@ -94,7 +94,7 @@ whitelist:
     channel: "1584118617476305037"
   request:
     enabled: true
-    channel: "1584118548840710265"
+    channel: "1584118642067382383"
     checkRoles: false
     allowedRoles: []
   voting:
