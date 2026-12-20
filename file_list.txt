@@ -48,7 +48,6 @@ mods/punchy-3.2c-fabric-26.3.jar
 mods/punchy-moves-1.1-fabric-26.3.jar
 mods/punchy_puppies-2.0.5-fabric-26.3.jar
 mods/puzzleslib-v26.3.19-mc26.3.x+fabric.jar
-mods/rustling_leaves-fabric-26.3-2.9.3.jar
 mods/screenshotgallery-fabric-2.1.jar
 mods/sizeable_foliage-fabric-26.3-1.4.0.jar
 mods/skybox-overhaul-1.4.1-26.3.jar
@@ -61,8 +60,6 @@ mods/travelers_lantern-0.2.9+26.3-fabric.jar
 mods/tweakeroo-fabric-26.3-0.30.2.jar
 mods/vehicleupgrade-v26.3.0-mc26.3.x+fabric.jar
 mods/visualworkbench-v26.3.0-mc26.3.x+fabric.jar
-mods/voxy-0.2.20-beta.jar
-mods/voxy-server-side-fabric-0.24.1+26.3.jar
 mods/weatherglass-0.6.2-26.3-fabric.jar
 mods/yet_another_config_lib_v3-3.9.12+26.3-fabric.jar
 resourcepacks/Better_Crops_v3.zip

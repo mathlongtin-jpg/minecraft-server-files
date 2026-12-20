@@ -112,7 +112,8 @@ foreach ($file in $serverFiles) {
 
 # C1b. Replaced mods: an old copy of a mod we ship under a new name would make
 # the game refuse to start (two copies of one mod), so remove old copies outright.
-$replacedPatterns = @("RequiredMods-*.jar")
+# Also removes mods that were dropped from the pack.
+$replacedPatterns = @("RequiredMods-*.jar", "voxy-*.jar", "rustling_leaves-*.jar")
 foreach ($pattern in $replacedPatterns) {
     if (Test-Path "$mcPath\mods") {
         Get-ChildItem "$mcPath\mods" -Filter $pattern | ForEach-Object {
