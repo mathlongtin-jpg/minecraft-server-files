@@ -30,7 +30,7 @@ mods/fabric-api-0.170.0+26.3.jar
 mods/fallingleavesplus-v26.3.2-mc26.3.x+fabric.jar
 mods/havingablast-0.2.5+26.3-fabric.jar
 mods/immersivepanoramas-fabric-1.2-26.3.jar
-mods/iris-fabric-1.12.3+mc26.3.jar
+mods/iris-fabric-1.11.7+mc26.3.jar
 mods/isleofberk-fabric-0.16.10.jar
 mods/kj-foliage-fabric-26.3-2.0.0.jar
 mods/lambdynamiclights-4.13.1+26.3.jar
@@ -50,13 +50,13 @@ mods/rustling_leaves-fabric-26.3-2.9.3.jar
 mods/screenshotgallery-fabric-2.1.jar
 mods/sizeable_foliage-fabric-26.3-1.4.0.jar
 mods/skybox-overhaul-1.4.1-26.3.jar
-mods/sodium-extra-fabric-0.9.7+mc26.3.jar
-mods/sodium-fabric-0.9.4+mc26.3.jar
+mods/sodium-extra-fabric-0.9.5+mc26.3.jar
+mods/sodium-fabric-0.9.2+mc26.3.jar
 mods/travelers_lantern-0.2.9+26.3-fabric.jar
 mods/tweakeroo-fabric-26.3-0.30.2.jar
 mods/vehicleupgrade-v26.3.0-mc26.3.x+fabric.jar
 mods/visualworkbench-v26.3.0-mc26.3.x+fabric.jar
-mods/voxy-0.2.21-beta.jar
+mods/voxy-0.2.20-beta.jar
 mods/voxy-server-side-fabric-0.24.1+26.3.jar
 mods/weatherglass-0.6.2-26.3-fabric.jar
 resourcepacks/Fluid_and_Foolish-1.0.1.zip
