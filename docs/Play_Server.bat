@@ -1,0 +1,338 @@
+<# :
+@echo off
+title Minecraft Granular Installer
+color 0A
+
+:: Launch PowerShell (Hidden execution logic)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content '%~f0' | Out-String)"
+exit /b
+#>
+
+# --- POWERSHELL STARTS HERE ---
+
+# 1. CONFIGURATION
+$repoRawUrl = "https://raw.githubusercontent.com/mathlongtin-jpg/minecraft-server-files/main"
+$mcPath = "$env:APPDATA\.minecraft"
+
+# Enable GUI elements
+Add-Type -AssemblyName System.Windows.Forms
+
+# Clear screen
+Clear-Host
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host "             ANALYZING SERVER STATUS...                     " -ForegroundColor Cyan
+Write-Host "============================================================" -ForegroundColor Cyan
+
+try {
+    # 2. FETCH CLOUD DATA
+    Write-Host "Fetching version info..." -ForegroundColor Gray
+    $versionContent = (Invoke-WebRequest -Uri "$repoRawUrl/Versions.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
+    $linksContent = (Invoke-WebRequest -Uri "$repoRawUrl/Links.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
+    
+    # Parse Versions
+    $targetJavaVer = [version]($versionContent -split "`n" | Select-String "Java:").ToString().Split(":")[1].Trim()
+    $targetFabricVer = [version]($versionContent -split "`n" | Select-String "Fabric:").ToString().Split(":")[1].Trim()
+    $mcLine = $versionContent -split "`n" | Select-String "Minecraft:"
+    $targetMcVer = if ($mcLine) { $mcLine.ToString().Split(":")[1].Trim() } else { "26.3" }
+    $javaLink = ($linksContent -split "`n" | Select-String "Java_Download:").ToString().Split(":", 2)[1].Trim()
+
+    # Get Master File List
+    $serverFilesRaw = (Invoke-WebRequest -Uri "$repoRawUrl/file_list.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
+    $serverFiles = $serverFilesRaw -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
+
+} catch {
+    Write-Host "`n[ERROR] Could not connect to GitHub!" -ForegroundColor Red
+    Write-Host "Check your internet connection."
+    Read-Host "Press Enter to exit"
+    Exit
+}
+
+# ==============================================================================
+# PHASE 1: ANALYSIS (The "Deep Scan")
+# ==============================================================================
+
+# A. ANALYZE JAVA
+$javaStatus = "OK"
+$javaActionNeeded = $false
+$currentJavaVerStr = "Unknown"
+$cmdJava = Get-Command java -ErrorAction SilentlyContinue
+
+if ($cmdJava) {
+    $raw = & java -version 2>&1 | Out-String
+    $match = [regex]::match($raw, '(\d+\.\d+(\.\d+)?)')
+    if ($match.Success) {
+        $currJava = [version]$match.Value
+        $currentJavaVerStr = $currJava.ToString()
+        if ($currJava -lt $targetJavaVer) {
+            $javaStatus = "OUTDATED"
+            $javaActionNeeded = $true
+        }
+    }
+} else {
+    $javaStatus = "MISSING"
+    $javaActionNeeded = $true
+}
+
+# B. ANALYZE FABRIC
+$fabricStatus = "OK"
+$fabricActionNeeded = $false
+$currentFabricVerStr = "None"
+$fabricDirs = Get-ChildItem "$mcPath\versions" -Filter "*fabric*" -ErrorAction SilentlyContinue
+
+# Try to find installed version from folder name
+if ($fabricDirs) {
+    # Sort by newest
+    $latest = $fabricDirs | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    $currentFabricVerStr = $latest.Name # e.g. fabric-loader-0.14.2...
+    
+    # Need the exact loader + Minecraft version folder (e.g. fabric-loader-0.20.1-26.3)
+    $expectedDir = "fabric-loader-$targetFabricVer-$targetMcVer"
+    if (-not (Test-Path "$mcPath\versions\$expectedDir")) {
+        $fabricStatus = "MISMATCH"
+        $fabricActionNeeded = $true
+    }
+} else {
+    $fabricStatus = "MISSING"
+    $fabricActionNeeded = $true
+}
+
+# C. ANALYZE FILES (Missing vs Extras)
+$missingFiles = @()
+$extraMods = @()
+$extraRes = @()
+$extraShaders = @()
+
+# C1. Find Missing
+foreach ($file in $serverFiles) {
+    $localPath = "$mcPath\$($file.Replace('/', '\'))"
+    if (-not (Test-Path $localPath)) {
+        $missingFiles += $file
+    }
+}
+
+# C2. Find Extras (Categorized)
+# Helper function to scan a folder and compare with server list
+function Get-Extras($folderName) {
+    $extras = @()
+    if (Test-Path "$mcPath\$folderName") {
+        $found = Get-ChildItem "$mcPath\$folderName" -Recurse -Include *.jar,*.zip,*.json
+        foreach ($item in $found) {
+            $relPath = $item.FullName.Substring(($mcPath).Length + 1).Replace("\", "/")
+            if ($serverFiles -notcontains $relPath) {
+                $extras += $relPath
+            }
+        }
+    }
+    return $extras
+}
+
+$extraMods = Get-Extras "mods"
+$extraRes = Get-Extras "resourcepacks"
+$extraShaders = Get-Extras "shaderpacks"
+
+# ==============================================================================
+# PHASE 2: THE REPORT
+# ==============================================================================
+
+Clear-Host
+Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host "                 UPDATE SUMMARY REPORT                      " -ForegroundColor Cyan
+Write-Host "============================================================" -ForegroundColor Cyan
+echo ""
+
+# Report Java
+if ($javaActionNeeded) { 
+    Write-Host " [!] Java:      $javaStatus (Found: $currentJavaVerStr -> Need: $targetJavaVer)" -ForegroundColor Red 
+} else { 
+    Write-Host " [OK] Java:      $currentJavaVerStr" -ForegroundColor Green 
+}
+
+# Report Fabric
+if ($fabricActionNeeded) { 
+    Write-Host " [!] Fabric:    $fabricStatus (Found: $currentFabricVerStr -> Need: fabric-loader-$targetFabricVer-$targetMcVer)" -ForegroundColor Red 
+} else { 
+    Write-Host " [OK] Fabric:    $currentFabricVerStr" -ForegroundColor Green 
+}
+
+# Report Missing Files
+if ($missingFiles.Count -gt 0) {
+    Write-Host "`n [!] MISSING FILES ($($missingFiles.Count)): " -ForegroundColor Yellow
+    foreach ($f in $missingFiles) { Write-Host "     + $f" -ForegroundColor Gray }
+} else {
+    Write-Host "`n [OK] Files:     No missing server files." -ForegroundColor Green
+}
+
+# Report Extras (The important part!)
+$totalExtras = $extraMods.Count + $extraRes.Count + $extraShaders.Count
+if ($totalExtras -gt 0) {
+    Write-Host "`n [?] EXTRA FILES DETECTED (Not on server list):" -ForegroundColor Magenta
+    
+    if ($extraMods.Count -gt 0) {
+        Write-Host "     Mods ($($extraMods.Count)):" -ForegroundColor Magenta
+        foreach ($f in $extraMods) { Write-Host "       - $f" -ForegroundColor DarkGray }
+    }
+    if ($extraRes.Count -gt 0) {
+        Write-Host "     Resource Packs ($($extraRes.Count)):" -ForegroundColor Magenta
+        foreach ($f in $extraRes) { Write-Host "       - $f" -ForegroundColor DarkGray }
+    }
+    if ($extraShaders.Count -gt 0) {
+        Write-Host "     Shaders ($($extraShaders.Count)):" -ForegroundColor Magenta
+        foreach ($f in $extraShaders) { Write-Host "       - $f" -ForegroundColor DarkGray }
+    }
+}
+
+Write-Host "============================================================" -ForegroundColor Cyan
+echo ""
+
+# ==============================================================================
+# PHASE 3: INTERACTIVE DECISIONS
+# ==============================================================================
+
+# --- STEP 1: CRITICAL UPDATES (Java/Fabric) ---
+if ($javaActionNeeded) {
+    $c = Read-Host " > Update Java now? (Y/N)"
+    if ($c -eq 'Y') {
+        Write-Host "Opening Java Download..." -ForegroundColor Yellow
+        Start-Process $javaLink
+        Write-Host "Please install Java and run this script again."
+        Read-Host "Press Enter to exit..."
+        Exit
+    }
+}
+
+if ($fabricActionNeeded) {
+    $c = Read-Host " > Update Fabric Loader now? (Y/N)"
+    if ($c -eq 'Y') {
+        Write-Host "Downloading Fabric Installer..." -ForegroundColor Yellow
+        $instPath = "$env:TEMP\Fabric_installer.jar"
+        Invoke-WebRequest -Uri "$repoRawUrl/Fabric_installer.jar" -OutFile $instPath
+        Write-Host "Installing Fabric $targetFabricVer for Minecraft $targetMcVer..." -ForegroundColor Cyan
+        Start-Process -FilePath "java" -ArgumentList "-jar `"$instPath`" client -dir `"$mcPath`" -mcversion $targetMcVer -loader $targetFabricVer" -Wait -NoNewWindow
+    }
+}
+
+# --- STEP 2: DOWNLOAD MISSING FILES ---
+if ($missingFiles.Count -gt 0) {
+    $c = Read-Host " > Download $($missingFiles.Count) missing server files? (Y/N)"
+    if ($c -eq 'Y') {
+        foreach ($file in $missingFiles) {
+            $url = "$repoRawUrl/$($file.Replace(' ', '%20'))"
+            $dest = "$mcPath\$($file.Replace('/', '\'))"
+            
+            $parent = Split-Path $dest -Parent
+            if (-not (Test-Path $parent)) { New-Item -Path $parent -ItemType Directory | Out-Null }
+            
+            Write-Host "   Downloading: $file" -ForegroundColor Gray
+            try { Invoke-WebRequest -Uri $url -OutFile $dest } catch { Write-Host "   [ERROR] Failed: $file" -ForegroundColor Red }
+        }
+    }
+}
+
+# --- STEP 3: HANDLE EXTRAS (Granular Control) ---
+
+# 3a. Mods
+if ($extraMods.Count -gt 0) {
+    Write-Host "`n > Found $($extraMods.Count) extra MODS." -ForegroundColor Magenta
+    $c = Read-Host "   Delete them to match server? (Y = Delete / N = Keep)"
+    if ($c -eq 'Y') {
+        foreach ($file in $extraMods) {
+            Remove-Item "$mcPath\$($file.Replace('/', '\'))" -Force
+            Write-Host "   Deleted: $file" -ForegroundColor Red
+        }
+    } else {
+        Write-Host "   Skipped. Keeping extra mods." -ForegroundColor Green
+    }
+}
+
+# 3b. Resource Packs
+if ($extraRes.Count -gt 0) {
+    Write-Host "`n > Found $($extraRes.Count) extra RESOURCE PACKS." -ForegroundColor Magenta
+    $c = Read-Host "   Delete them? (Y = Delete / N = Keep)"
+    if ($c -eq 'Y') {
+        foreach ($file in $extraRes) {
+            Remove-Item "$mcPath\$($file.Replace('/', '\'))" -Force
+            Write-Host "   Deleted: $file" -ForegroundColor Red
+        }
+    }
+}
+
+# 3c. Shader Packs
+if ($extraShaders.Count -gt 0) {
+    Write-Host "`n > Found $($extraShaders.Count) extra SHADERS." -ForegroundColor Magenta
+    $c = Read-Host "   Delete them? (Y = Delete / N = Keep)"
+    if ($c -eq 'Y') {
+        foreach ($file in $extraShaders) {
+            Remove-Item "$mcPath\$($file.Replace('/', '\'))" -Force
+            Write-Host "   Deleted: $file" -ForegroundColor Red
+        }
+    }
+}
+
+# --- STEP 4: ENABLE SERVER RESOURCE PACKS (in the right order) ---
+# ResourcePackOrder.txt lists packs highest priority first; options.txt stores them lowest first.
+function Get-PackList($optLines, $key) {
+    $line = $optLines | Where-Object { $_ -like "$($key):*" } | Select-Object -First 1
+    if (-not $line) { return @() }
+    $vals = @()
+    foreach ($m in [regex]::Matches($line.Substring($key.Length + 1), '"((?:[^"\\]|\\.)*)"')) {
+        $vals += [regex]::Unescape($m.Groups[1].Value)
+    }
+    return $vals
+}
+function ConvertTo-PackJson($arr) {
+    '[' + (($arr | ForEach-Object { '"' + ($_.Replace('\', '\\').Replace('"', '\"')) + '"' }) -join ',') + ']'
+}
+
+$packOrder = @()
+try {
+    $orderRaw = (Invoke-WebRequest -Uri "$repoRawUrl/ResourcePackOrder.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
+    $packOrder = @($orderRaw -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" -and -not $_.StartsWith("#") })
+} catch {
+    Write-Host "`n [!] Could not fetch the resource pack order; skipping." -ForegroundColor Yellow
+}
+
+if ($packOrder.Count -gt 0) {
+    # Only the game itself (java/javaw) rewrites options.txt on exit; the launcher is fine to leave open.
+    $mcOpen = Get-Process -Name java, javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+    if ($mcOpen) {
+        Write-Host "`n [!] Minecraft is open. Close it so the resource packs can be enabled." -ForegroundColor Yellow
+        Read-Host "   Press Enter once Minecraft is closed"
+    }
+
+    $ours = @()
+    for ($i = $packOrder.Count - 1; $i -ge 0; $i--) {
+        if (Test-Path "$mcPath\resourcepacks\$($packOrder[$i])") { $ours += "file/$($packOrder[$i])" }
+    }
+
+    $optionsPath = "$mcPath\options.txt"
+    $optLines = @()
+    if (Test-Path $optionsPath) { $optLines = [System.IO.File]::ReadAllLines($optionsPath) }
+
+    $current = @(Get-PackList $optLines "resourcePacks")
+    if ($current.Count -eq 0) { $current = @("vanilla", "fabric") }
+    $newPacks = @($current | Where-Object { $ours -notcontains $_ }) + $ours
+    # Listing them as accepted "incompatible" packs keeps Minecraft from disabling packs made for older versions.
+    $newIncompat = @(Get-PackList $optLines "incompatibleResourcePacks" | Where-Object { $ours -notcontains $_ }) + $ours
+
+    $rpLine = "resourcePacks:" + (ConvertTo-PackJson $newPacks)
+    $icLine = "incompatibleResourcePacks:" + (ConvertTo-PackJson $newIncompat)
+    $out = New-Object System.Collections.Generic.List[string]
+    $doneRp = $false; $doneIc = $false
+    foreach ($l in $optLines) {
+        if ($l -like "resourcePacks:*") { $out.Add($rpLine); $doneRp = $true }
+        elseif ($l -like "incompatibleResourcePacks:*") { $out.Add($icLine); $doneIc = $true }
+        else { $out.Add($l) }
+    }
+    if (-not $doneRp) { $out.Add($rpLine) }
+    if (-not $doneIc) { $out.Add($icLine) }
+    [System.IO.File]::WriteAllLines($optionsPath, $out, (New-Object System.Text.UTF8Encoding($false)))
+
+    Write-Host "`n [OK] Resource packs enabled (top = highest priority):" -ForegroundColor Green
+    for ($i = $ours.Count - 1; $i -ge 0; $i--) { Write-Host "     $($ours[$i].Substring(5))" -ForegroundColor Gray }
+}
+
+echo ""
+Write-Host "------------------------------------------------------------" -ForegroundColor Green
+Write-Host " PROCESS COMPLETE. " -ForegroundColor Green
+Write-Host "------------------------------------------------------------" -ForegroundColor Green
+Read-Host "Press Enter to finish..."

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the server</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1b; --muted:#5f5e59; --line:#e2e0d8; --accent:#2f7d4f; --accent-ink:#ffffff; --note:#fff7e0; --note-line:#ecd9a0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161715; --card:#1f201d; --ink:#ecebe6; --muted:#a3a29b; --line:#33342f; --accent:#4caf73; --accent-ink:#0c1a11; --note:#2a2618; --note-line:#4a4228; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height:1.2; margin: 0 0 .5rem; }
+  .lede { color: var(--muted); margin: 0 0 2rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+  h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+  ol { margin: .25rem 0 0; padding-left: 1.3rem; }
+  li { margin: .4rem 0; }
+  .btn { display:inline-block; background: var(--accent); color: var(--accent-ink); text-decoration:none; font-weight:600; padding:.8rem 1.3rem; border-radius:8px; margin: .25rem 0 1rem; }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .note { background: var(--note); border: 1px solid var(--note-line); border-radius: 8px; padding: .75rem 1rem; font-size:.95rem; margin-top: 1rem; }
+  code { background: var(--bg); border:1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; font-size: .92em; }
+  .muted { color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Join the server</h1>
+  <p class="lede">Couldn't connect? The server needs its mod pack on your computer, and you need to be on the whitelist. Both take a couple of minutes.</p>
+
+  <section id="mods">
+    <h2>1. Install the mod pack (Windows)</h2>
+    <a class="btn" href="Play_Server.bat" download="Play_Server.bat">Download the installer</a>
+    <ol>
+      <li>Close Minecraft if it's open.</li>
+      <li>Double-click <code>Play_Server.bat</code>. If Windows shows "Windows protected your PC", click <strong>More info</strong> and then <strong>Run anyway</strong>.</li>
+      <li>Answer <strong>Y</strong> to each question. It installs Fabric, downloads the mods, resource packs and shaders, removes mods that don't belong, and turns on the resource packs in the right order.</li>
+      <li>Open the Minecraft Launcher, pick the <code>fabric-loader-0.20.1-26.3</code> profile, and press Play.</li>
+    </ol>
+    <p class="note">Run the installer again any time the server's mods change. It only downloads what's new.</p>
+  </section>
+
+  <section id="whitelist">
+    <h2>2. Ask to be whitelisted</h2>
+    <p id="discord-ready" hidden>Join the Discord, then click <strong>Request whitelist</strong> and type your Minecraft name. You'll be let in as soon as it's approved.</p>
+    <a id="discord-link" class="btn" href="#" hidden>Join the Discord</a>
+    <p id="discord-pending" class="muted">Ask the server owner for the Discord invite, then click <strong>Request whitelist</strong> there and type your Minecraft name.</p>
+  </section>
+</main>
+<script>
+  // Set the Discord invite here once it exists, e.g. "https://discord.gg/abc123".
+  const DISCORD_INVITE = "";
+  if (DISCORD_INVITE) {
+    const link = document.getElementById("discord-link");
+    link.href = DISCORD_INVITE;
+    link.hidden = false;
+    document.getElementById("discord-ready").hidden = false;
+    document.getElementById("discord-pending").hidden = true;
+  }
+</script>
+</body>
+</html>
