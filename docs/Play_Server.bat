@@ -110,6 +110,20 @@ foreach ($file in $serverFiles) {
     }
 }
 
+# C1b. Replaced mods: an old copy of a mod we ship under a new name would make
+# the game refuse to start (two copies of one mod), so remove old copies outright.
+$replacedPatterns = @("RequiredMods-*.jar")
+foreach ($pattern in $replacedPatterns) {
+    if (Test-Path "$mcPath\mods") {
+        Get-ChildItem "$mcPath\mods" -Filter $pattern | ForEach-Object {
+            if ($serverFiles -notcontains "mods/$($_.Name)") {
+                Remove-Item $_.FullName -Force
+                Write-Host "   Removed old version: $($_.Name)" -ForegroundColor DarkGray
+            }
+        }
+    }
+}
+
 # C2. Find Extras (Categorized)
 # Helper function to scan a folder and compare with server list
 function Get-Extras($folderName) {
