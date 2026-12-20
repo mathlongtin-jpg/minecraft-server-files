@@ -25,6 +25,7 @@ mods/effectinsights-v26.3.1-mc26.3.x+fabric.jar
 mods/eg_particle_interactions-0.10.5+26.3-fabric.jar
 mods/elytra_physics-fabric-2.6.3_mc26.3.jar
 mods/elytratrails-1.6.11-26.3.jar
+mods/emf_compat_core_fabric_26.3_2.4.0.jar
 mods/entity_model_features-3.3.17-26.3-fabric.jar
 mods/entity_texture_features-7.2.11-26.3-fabric.jar
 mods/entityculling-fabric-1.12.3-mc26.3.jar
