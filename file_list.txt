@@ -24,6 +24,8 @@ mods/effectinsights-v26.3.1-mc26.3.x+fabric.jar
 mods/eg_particle_interactions-0.10.5+26.3-fabric.jar
 mods/elytra_physics-fabric-2.6.3_mc26.3.jar
 mods/elytratrails-1.6.11-26.3.jar
+mods/entity_model_features-3.3.17-26.3-fabric.jar
+mods/entity_texture_features-7.2.11-26.3-fabric.jar
 mods/entityculling-fabric-1.12.3-mc26.3.jar
 mods/eternalnether-v26.3.0-mc26.3.x+fabric.jar
 mods/fabric-api-0.170.0+26.3.jar
@@ -53,6 +55,7 @@ mods/sodium-extra-fabric-0.9.5+mc26.3.jar
 mods/sodium-fabric-0.9.2+mc26.3.jar
 mods/solidself-1.4.1+26.3.jar
 mods/spatial-gui-1.13.2-hotfix+26.3-fabric.jar
+mods/touch_n_motion_fabric_26.3_1.0.5.jar
 mods/travelers_lantern-0.2.9+26.3-fabric.jar
 mods/tweakeroo-fabric-26.3-0.30.2.jar
 mods/vehicleupgrade-v26.3.0-mc26.3.x+fabric.jar
@@ -61,7 +64,9 @@ mods/voxy-0.2.20-beta.jar
 mods/voxy-server-side-fabric-0.24.1+26.3.jar
 mods/weatherglass-0.6.2-26.3-fabric.jar
 mods/yet_another_config_lib_v3-3.9.12+26.3-fabric.jar
+resourcepacks/Better_Crops_v3.zip
 resourcepacks/Fluid_and_Foolish-1.0.1.zip
+resourcepacks/FreshAnimations_v1.11.2.zip
 resourcepacks/Nature X 26.0.1.zip
 resourcepacks/VanillaTweaks_r184514_MC1.21.x.zip
 resourcepacks/rainbows-foliage-polytone-edition-v2.2.zip
