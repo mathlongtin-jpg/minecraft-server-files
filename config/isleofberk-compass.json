@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "anchor": "TOP_RIGHT",
+  "marginX": 1.0,
+  "marginY": 1.5,
+  "width": 140,
+  "scale": 1.0,
+  "span": 90,
+  "showDegrees": true,
+  "showIntercardinal": true,
+  "redNorth": true,
+  "opacity": 56,
+  "avoidEffects": true
+}

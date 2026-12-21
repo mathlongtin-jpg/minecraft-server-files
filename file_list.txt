@@ -1,3 +1,4 @@
+config/isleofberk-compass.json
 mods/AccurateBlockPlacement-Reborn-1.4.11+mc-26.3-26.4.jar
 mods/AmbientSounds_FABRIC_v6.3.11_mc26.3.jar
 mods/CreativeCore_FABRIC_v2.14.25_mc26.3.jar
