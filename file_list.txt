@@ -72,9 +72,6 @@ resourcepacks/FreshAnimations_v1.11.2.zip
 resourcepacks/Nature X 26.0.1.zip
 resourcepacks/VanillaTweaks_r184514_MC1.21.x.zip
 resourcepacks/rainbows-foliage-polytone-edition-v2.2.zip
-shaderpacks/Mellow_v3.5.1.zip
-shaderpacks/MiniatureXL_1.2.zip
-shaderpacks/Noble_v1.9.9.zip
 shaderpacks/Sildurs_Vibrant_Shaders_v2.03_Medium.zip
 shaderpacks/Solas_Shader_V3.9.zip
 shaderpacks/photon_v1.4.zip
