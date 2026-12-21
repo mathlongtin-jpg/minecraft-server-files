@@ -35,7 +35,7 @@ mods/fallingleavesplus-v26.3.2-mc26.3.x+fabric.jar
 mods/havingablast-0.2.5+26.3-fabric.jar
 mods/immersivepanoramas-fabric-1.2-26.3.jar
 mods/iris-fabric-1.11.7+mc26.3.jar
-mods/isleofberk-fabric-0.16.10.jar
+mods/isleofberk-fabric-0.16.10-norunes.jar
 mods/kj-foliage-fabric-26.3-2.0.0.jar
 mods/lambdynamiclights-4.13.1+26.3.jar
 mods/leavesbegone-v26.3.0-mc26.3.x+fabric.jar
