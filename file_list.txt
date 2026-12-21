@@ -46,7 +46,6 @@ mods/olafsrelativeblocks-2.0.2+mc26.3.jar
 mods/placeholder-api-3.2.0+26.3.jar
 mods/polytone-26.3-6.9.1-fabric.jar
 mods/punchy-3.2c-fabric-26.3.jar
-mods/punchy-moves-1.1-fabric-26.3.jar
 mods/punchy_puppies-2.0.5-fabric-26.3.jar
 mods/puzzleslib-v26.3.19-mc26.3.x+fabric.jar
 mods/screenshotgallery-fabric-2.1.jar
@@ -68,7 +67,6 @@ mods/yet_another_config_lib_v3-3.9.12+26.3-fabric.jar
 resourcepacks/Better_Crops_v3.zip
 resourcepacks/FA_All_Extensions-v1.10.3.zip
 resourcepacks/FA_Classic_Horses-v1.6.2.zip
-resourcepacks/Fluid_and_Foolish-1.0.1.zip
 resourcepacks/FreshAnimations_v1.11.2.zip
 resourcepacks/Nature X 26.0.1.zip
 resourcepacks/VanillaTweaks_r184514_MC1.21.x.zip
@@ -76,3 +74,5 @@ resourcepacks/rainbows-foliage-polytone-edition-v2.2.zip
 shaderpacks/Sildurs_Vibrant_Shaders_v2.03_Medium.zip
 shaderpacks/Solas_Shader_V3.9.zip
 shaderpacks/photon_v1.4.zip
+mods/BetterF3-20.0.0-Fabric-26.3.jar
+resourcepacks/FA+Player-v1.1.zip
