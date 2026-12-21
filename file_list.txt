@@ -76,3 +76,5 @@ shaderpacks/Solas_Shader_V3.9.zip
 shaderpacks/photon_v1.4.zip
 mods/BetterF3-20.0.0-Fabric-26.3.jar
 resourcepacks/FA+Player-v1.1.zip
+mods/ShoulderSurfing-Fabric-26.3-5.4.1.jar
+config/shouldersurfing-client.toml

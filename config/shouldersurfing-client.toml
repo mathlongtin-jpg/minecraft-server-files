@@ -1,0 +1,32 @@
+# MMO-style third person defaults for the pack. Missing settings are filled in
+# by the mod on first launch. Change anything in-game: Mods > Shoulder Surfing.
+
+[perspective]
+	# Start every world in the over-the-shoulder camera
+	default_perspective = "SHOULDER_SURFING"
+	remember_last_perspective = true
+	# F5 switches between first person and this camera
+	replace_default_perspective = true
+
+[camera]
+	# Look around freely; your character turns to face where you walk
+	decoupled_camera = true
+	# Camera swings back behind you after 1 second of moving, like in MMOs
+	turn_with_player = true
+	turn_with_player_delay = 20
+
+	[camera.offset]
+		# Centered behind the character, a bit above the head, 5 blocks back
+		offset_x = 0.0
+		offset_y = 0.5
+		offset_z = 5.0
+
+		[camera.offset.max]
+			max_offset_z = 10.0
+
+[crosshair]
+	crosshair_type = "STATIC"
+
+	[crosshair.visibility]
+		# Crosshair only shows when aiming or when a block/mob is in reach
+		shoulder_surfing = "WHEN_AIMING_OR_IN_RANGE"
