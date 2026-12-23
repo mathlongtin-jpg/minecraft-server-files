@@ -1,9 +1,9 @@
 # Resource packs the installer enables, TOP = highest priority (same order as in-game list).
 # Use the exact file names from the resourcepacks folder. Lines starting with # are ignored.
-FA+Player-v1.1.zip
 FA_Classic_Horses-v1.6.2.zip
 FA_All_Extensions-v1.10.3.zip
 FreshAnimations_v1.11.2.zip
+Fluid_and_Foolish-1.0.1.zip
 Better_Crops_v3.zip
 rainbows-foliage-polytone-edition-v2.2.zip
 Nature X 26.0.1.zip
