@@ -1,0 +1,10 @@
+{
+  "mainQuests": false,
+  "generatedQuests": false,
+  "claimRewards": true,
+  "autoAccept": true,
+  "discordWelcome": false,
+  "discordLink": false,
+  "announceCompletions": false,
+  "badgeInName": false
+}

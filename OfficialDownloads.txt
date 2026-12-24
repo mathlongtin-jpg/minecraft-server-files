@@ -1,0 +1,6 @@
+# Mods the installer downloads from their official Modrinth page instead of this repo.
+# file | sha1 | link
+mods/punchy-moves-1.1-fabric-26.3.jar | 89c2d1f6aee1fef738910ea527ec0afdb71814ab | https://cdn.modrinth.com/data/mzgtK8pY/versions/77iXryAs/punchy-moves-1.1-fabric-26.3.jar
+mods/walkers-fabric-8.4.0.jar | 9e1550eccfc0074fb3f22aa1ed8f58f766249830 | https://cdn.modrinth.com/data/Sr1HeD8z/versions/HvbPgzVk/walkers-fabric-8.4.0.jar
+mods/craftedcore-fabric-8.3.2.jar | 6ab7b2056415d4cbf2438c3e9694a06d6ebdefbf | https://cdn.modrinth.com/data/Dg7PHdkJ/versions/ODjzWSMO/craftedcore-fabric-8.3.2.jar
+mods/JustQuests-fabric-26.3-7.5.0.jar | 4c5bb5662c859a8b54fe1485ffdcc7288ca7eb7d | https://cdn.modrinth.com/data/dHVehhni/versions/BndhZu3b/JustQuests-fabric-26.3-7.5.0.jar
