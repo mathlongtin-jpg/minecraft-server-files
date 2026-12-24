@@ -1,5 +1,7 @@
 # Resource packs the installer enables, TOP = highest priority (same order as in-game list).
 # Use the exact file names from the resourcepacks folder. Lines starting with # are ignored.
+# A pack made for an older Minecraft also needs a line like the next one (only those: it would switch off a pack that fits).
+# Older Minecraft: Better_Crops_v3.zip
 FA_Classic_Horses-v1.6.2.zip
 FA_All_Extensions-v1.10.3.zip
 FreshAnimations_v1.11.2.zip

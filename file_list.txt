@@ -81,3 +81,5 @@ mods/morphquest-1.8.2+26.3.jar
 mods/walkers-fabric-8.4.0.jar
 mods/craftedcore-fabric-8.3.2.jar
 mods/JustQuests-fabric-26.3-7.5.0.jar
+mods/ShoulderSurfing-Fabric-26.3-5.4.1.jar
+shaderpacks/ComplementaryUnbound_r5.10.1.zip

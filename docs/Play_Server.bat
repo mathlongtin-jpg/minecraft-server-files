@@ -307,6 +307,107 @@ if ($extraShaders.Count -gt 0) {
     }
 }
 
+# --- STEP 3d: SERVER SETTINGS ---
+# settings.zip holds the settings of the mods, plus options.txt (controls, video). Each file is applied once,
+# and again only when the pack gets a new version of it, so changes made in the game are kept.
+$settingsMark = "$mcPath\config\server-pack-settings.txt"
+# Lines of options.txt that stay the player's own if they already have the file.
+$personal = @("soundCategory_*", "soundDevice", "directionalAudio", "showSubtitles", "mouseSensitivity", "mouseWheelSensitivity",
+    "invert*Mouse", "discrete_mouse_scroll", "lang", "forceUnicodeFont", "mainHand", "modelPart_*", "narrator*", "highContrast*",
+    "hideLightningFlashes", "darknessEffectScale", "screenEffectScale", "damageTiltStrength", "fullscreen", "exclusiveFullscreen",
+    "overrideWidth", "overrideHeight", "preferredGraphicsBackend", "lastServer", "tutorialStep", "onboardAccessibility",
+    "joinedFirstServer", "skipMultiplayerWarning", "telemetryOptInExtra", "sharePresence", "allowServerListing",
+    "hideServerAddress", "onlyShowSecureChat", "chatVisibility", "realmsNotifications", "startedCleanly",
+    "resourcePacks", "incompatibleResourcePacks")
+
+function Merge-Options($srcPath, $destPath) {
+    $mine = [ordered]@{}
+    foreach ($l in [System.IO.File]::ReadAllLines($destPath)) { $i = $l.IndexOf(":"); if ($i -gt 0) { $mine[$l.Substring(0, $i)] = $l.Substring($i + 1) } }
+    foreach ($l in [System.IO.File]::ReadAllLines($srcPath)) {
+        $i = $l.IndexOf(":"); if ($i -le 0) { continue }
+        $k = $l.Substring(0, $i); $v = $l.Substring($i + 1)
+        if ($mine.Contains($k)) {
+            if ($personal | Where-Object { $k -like $_ }) { continue }
+            if ($k -eq "version" -and [int]$mine[$k] -gt [int]$v) { continue }
+        }
+        $mine[$k] = $v
+    }
+    $lines = [string[]]@($mine.Keys | ForEach-Object { "$($_):$($mine[$_])" })
+    [System.IO.File]::WriteAllLines($destPath, $lines, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+$setDir = "$env:TEMP\server-pack-settings-$PID"
+try {
+    if (Test-Path $setDir) { Remove-Item $setDir -Recurse -Force }
+    New-Item -Path $setDir -ItemType Directory | Out-Null
+    Invoke-WebRequest -Uri "$repoRawUrl/settings.zip?t=$(Get-Date -UFormat %s)" -OutFile "$setDir\settings.zip" -UseBasicParsing
+    Expand-Archive "$setDir\settings.zip" "$setDir\files" -Force
+    $setRoot = (Resolve-Path "$setDir\files").ProviderPath
+    if (-not (Test-Path -LiteralPath "$setRoot\options.txt")) { throw "settings.zip is incomplete" }
+
+    $applied = @{}
+    if (Test-Path $settingsMark) {
+        foreach ($l in [System.IO.File]::ReadAllLines($settingsMark)) { $p = $l.Split(" ", 2); if ($p.Count -eq 2) { $applied[$p[1]] = $p[0] } }
+    }
+    $todo = @()
+    foreach ($f in Get-ChildItem $setRoot -Recurse -File) {
+        # Get-Item gives the long form of the path; TEMP can be a short one (JOHNDO~1).
+        $rel = $f.FullName.Substring((Get-Item -LiteralPath $setRoot).FullName.Length + 1).Replace("\", "/")
+        $hash = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA1).Hash
+        $dest = "$mcPath\$($rel.Replace('/', '\'))"
+        if ((Test-Path -LiteralPath $dest) -and $applied[$rel] -eq $hash) { continue }
+        $todo += [pscustomobject]@{ Rel = $rel; Hash = $hash; Src = $f.FullName; Dest = $dest }
+    }
+    if ($todo.Count -eq 0) {
+        Write-Host "`n [OK] Settings:  Already set up. Your own changes are kept." -ForegroundColor Green
+    } else {
+        Write-Host "`n > The server has $($todo.Count) new settings files (mods, controls, video, camera)." -ForegroundColor Magenta
+        Write-Host "   Your volume, mouse speed and language stay. Your current settings are backed up first." -ForegroundColor Gray
+        $c = Read-Host "   Use the server's settings? (Y/N)"
+        if ($c -eq 'Y') {
+            # The game writes its settings when it closes, which would undo this.
+            while (Get-Process -Name java, javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }) {
+                Write-Host "`n [!] Minecraft is open. Close it so the settings can be changed." -ForegroundColor Yellow
+                Read-Host "   Press Enter once Minecraft is closed"
+            }
+            $backup = "$mcPath\settings-backup-$(Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')"
+            $backedUp = $false; $failedSet = 0
+            foreach ($t in $todo) {
+                try {
+                    New-Item -Path (Split-Path $t.Dest -Parent) -ItemType Directory -Force -ErrorAction Stop | Out-Null
+                    $had = Test-Path -LiteralPath $t.Dest
+                    if ($had) {
+                        $b = "$backup\$($t.Rel.Replace('/', '\'))"
+                        New-Item -Path (Split-Path $b -Parent) -ItemType Directory -Force -ErrorAction Stop | Out-Null
+                        Copy-Item -LiteralPath $t.Dest $b -ErrorAction Stop
+                        $backedUp = $true
+                    }
+                    if ($had -and $t.Rel -eq "options.txt") { Merge-Options $t.Src $t.Dest }
+                    else { Copy-Item -LiteralPath $t.Src $t.Dest -Force -ErrorAction Stop }
+                    # Fewer background threads for distant terrain on smaller processors.
+                    if ($t.Rel -eq "config/voxy-config.json" -and [Environment]::ProcessorCount -lt 12) {
+                        $n = [Math]::Max(1, [int][Math]::Floor([Environment]::ProcessorCount / 2))
+                        $txt = [System.IO.File]::ReadAllText($t.Dest) -replace '"service_threads": *\d+', "`"service_threads`": $n"
+                        [System.IO.File]::WriteAllText($t.Dest, $txt)
+                    }
+                    $applied[$t.Rel] = $t.Hash
+                } catch {
+                    $failedSet++
+                    Write-Host "   [ERROR] Could not set: $($t.Rel)" -ForegroundColor Red
+                }
+            }
+            [System.IO.File]::WriteAllLines($settingsMark, [string[]]@($applied.Keys | Sort-Object | ForEach-Object { "$($applied[$_]) $_" }))
+            Write-Host "`n [OK] $($todo.Count - $failedSet) settings files set." -ForegroundColor Green
+            if ($backedUp) { Write-Host "     Your old ones are in: $backup" -ForegroundColor Gray }
+        } else {
+            Write-Host "   Skipped. Keeping your own settings." -ForegroundColor Green
+        }
+    }
+} catch {
+    Write-Host "`n [!] Could not get the server's settings; yours were left as they are. Run this installer again later." -ForegroundColor Yellow
+}
+if (Test-Path $setDir) { Remove-Item $setDir -Recurse -Force -ErrorAction SilentlyContinue }
+
 # --- STEP 4: ENABLE SERVER RESOURCE PACKS (in the right order) ---
 # ResourcePackOrder.txt lists packs highest priority first; options.txt stores them lowest first.
 function Get-PackList($optLines, $key) {
@@ -323,9 +424,11 @@ function ConvertTo-PackJson($arr) {
 }
 
 $packOrder = @()
+$oldPacks = @()
 try {
     $orderRaw = (Invoke-WebRequest -Uri "$repoRawUrl/ResourcePackOrder.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
     $packOrder = @($orderRaw -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" -and -not $_.StartsWith("#") })
+    $oldPacks = @($orderRaw -split "`n" | Where-Object { $_ -like "# Older Minecraft:*" } | ForEach-Object { $_.Split(":", 2)[1].Trim() })
 } catch {
     Write-Host "`n [!] Could not fetch the resource pack order; skipping." -ForegroundColor Yellow
 }
@@ -349,9 +452,17 @@ if ($packOrder.Count -gt 0) {
 
     $current = @(Get-PackList $optLines "resourcePacks")
     if ($current.Count -eq 0) { $current = @("vanilla", "fabric") }
-    $newPacks = @($current | Where-Object { $ours -notcontains $_ }) + $ours
-    # Listing them as accepted "incompatible" packs keeps Minecraft from disabling packs made for older versions.
-    $newIncompat = @(Get-PackList $optLines "incompatibleResourcePacks" | Where-Object { $ours -notcontains $_ }) + $ours
+    if ((@($current | Where-Object { $ours -contains $_ }) -join "|") -eq ($ours -join "|")) {
+        # All on and in the right order already: leave the list as it is.
+        $newPacks = $current
+    } else {
+        # Morph Quest's wording pack has to stay above the others.
+        $top = @($current | Where-Object { $_ -eq "morphquest:wording" })
+        $newPacks = @($current | Where-Object { $ours -notcontains $_ -and $top -notcontains $_ }) + $ours + $top
+    }
+    # A pack made for an older Minecraft stays off unless it is in this list. A pack that does fit must NOT be in it:
+    # the game would then only take it off the list and leave the pack off until the next start.
+    $newIncompat = @(Get-PackList $optLines "incompatibleResourcePacks" | Where-Object { $ours -notcontains $_ }) + @($ours | Where-Object { $oldPacks -contains $_.Substring(5) })
 
     $rpLine = "resourcePacks:" + (ConvertTo-PackJson $newPacks)
     $icLine = "incompatibleResourcePacks:" + (ConvertTo-PackJson $newIncompat)
