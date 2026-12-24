@@ -4,6 +4,6 @@
   "scalingHealth": true,
   "percentScalingHealth": true,
   "maxHealth": 200,
-  "abilityBlacklist": ["minecraft:snow_golem", "naturalist:bear", "naturalist:black_bear", "minecraft:polar_bear", "minecraft:panda", "minecraft:wolf", "minecraft:fox", "minecraft:dolphin", "naturalist:vulture", "minecraft:cat", "minecraft:ocelot", "minecraft:goat", "minecraft:horse", "minecraft:rabbit", "naturalist:deer", "naturalist:hedgehog", "naturalist:hippo", "naturalist:tiger", "naturalist:alligator", "naturalist:komodo_dragon", "naturalist:lizard", "naturalist:snake", "naturalist:desert_scorpion", "naturalist:jungle_scorpion", "minecraft:axolotl", "naturalist:great_white_shark", "naturalist:ray", "minecraft:bat", "minecraft:parrot", "naturalist:bird", "naturalist:butterfly", "naturalist:dragonfly"],
+  "abilityBlacklist": ["minecraft:snow_golem", "naturalist:bear", "naturalist:black_bear", "minecraft:polar_bear", "minecraft:panda", "minecraft:wolf", "minecraft:fox", "minecraft:dolphin", "minecraft:cat", "minecraft:ocelot", "minecraft:goat", "minecraft:horse", "minecraft:rabbit", "naturalist:deer", "naturalist:hedgehog", "naturalist:hippo", "naturalist:tiger", "naturalist:alligator", "naturalist:komodo_dragon", "naturalist:lizard", "naturalist:snake", "naturalist:desert_scorpion", "naturalist:jungle_scorpion", "minecraft:axolotl", "naturalist:great_white_shark", "naturalist:ray", "minecraft:bat", "minecraft:parrot", "naturalist:bird"],
   "blockEquipmentSlots": { "*": ["head", "chest", "legs", "feet"] }
 }
