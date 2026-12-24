@@ -40,6 +40,17 @@ try {
     $serverFilesRaw = (Invoke-WebRequest -Uri "$repoRawUrl/file_list.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
     $serverFiles = $serverFilesRaw -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
 
+    # Files that come from their official download page instead of this repo.
+    # OfficialDownloads.txt: file | sha1 | link
+    $official = @{}
+    $officialRaw = (Invoke-WebRequest -Uri "$repoRawUrl/OfficialDownloads.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
+    foreach ($l in ($officialRaw -split "`n")) {
+        $l = $l.Trim()
+        if ($l -eq "" -or $l.StartsWith("#")) { continue }
+        $p = $l.Split("|")
+        $official[$p[0].Trim()] = @{ Sha1 = $p[1].Trim(); Url = $p[2].Trim() }
+    }
+
 } catch {
     Write-Host "`n[ERROR] Could not connect to GitHub!" -ForegroundColor Red
     Write-Host "Check your internet connection."
@@ -113,7 +124,7 @@ foreach ($file in $serverFiles) {
 # C1b. Replaced mods: an old copy of a mod we ship under a new name would make
 # the game refuse to start (two copies of one mod), so remove old copies outright.
 # Also removes mods that were dropped from the pack.
-$replacedPatterns = @("RequiredMods-*.jar", "rustling_leaves-*.jar", "diorama-*.jar", "isleofberk-fabric-*.jar", "ShoulderSurfing-*.jar")
+$replacedPatterns = @("RequiredMods-*.jar", "rustling_leaves-*.jar", "diorama-*.jar", "isleofberk-fabric-*.jar", "ShoulderSurfing-*.jar", "morphquest-*.jar", "walkers-fabric-*.jar", "craftedcore-fabric-*.jar", "JustQuests-fabric-*.jar", "punchy-moves-*.jar")
 foreach ($pattern in $replacedPatterns) {
     if (Test-Path "$mcPath\mods") {
         Get-ChildItem "$mcPath\mods" -Filter $pattern | ForEach-Object {
@@ -230,15 +241,28 @@ if ($fabricActionNeeded) {
 if ($missingFiles.Count -gt 0) {
     $c = Read-Host " > Download $($missingFiles.Count) missing server files? (Y/N)"
     if ($c -eq 'Y') {
+        $failedFiles = @()
         foreach ($file in $missingFiles) {
             $url = "$repoRawUrl/$($file.Replace(' ', '%20'))"
+            if ($official.ContainsKey($file)) { $url = $official[$file].Url }
             $dest = "$mcPath\$($file.Replace('/', '\'))"
             
             $parent = Split-Path $dest -Parent
             if (-not (Test-Path $parent)) { New-Item -Path $parent -ItemType Directory | Out-Null }
             
             Write-Host "   Downloading: $file" -ForegroundColor Gray
-            try { Invoke-WebRequest -Uri $url -OutFile $dest } catch { Write-Host "   [ERROR] Failed: $file" -ForegroundColor Red }
+            try {
+                Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+                if ($official.ContainsKey($file) -and (Get-FileHash $dest -Algorithm SHA1).Hash -ne $official[$file].Sha1) { throw "wrong file" }
+            } catch {
+                # A half or wrong file would stop the game from starting, and would not be downloaded again.
+                if (Test-Path $dest) { Remove-Item $dest -Force }
+                $failedFiles += $file
+                Write-Host "   [ERROR] Failed: $file" -ForegroundColor Red
+            }
+        }
+        if ($failedFiles.Count -gt 0) {
+            Write-Host "`n [!] $($failedFiles.Count) file(s) could not be downloaded. Run this installer again before you play." -ForegroundColor Red
         }
     }
 }
