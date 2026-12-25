@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 # Left out: settings of mods that are not in the pack, voice chat data (names of other players),
 # identifiers of this PC, "already done" markers and generated documentation.
 $skip = @(
-    "BBEConfig.json", "autofish.config", "boatiview/*", "cardinal-components-api.properties", "chunky/*",
+    "BBEConfig.json", "autofish.config", "boatiview/*", "elytra*", "cardinal-components-api.properties", "chunky/*",
     "configured-client.properties", "do_a_barrel_roll-*", "firstperson.json", "inventory_*", "justzoom/*",
     "legacy-freecam.json5", "libjf-*", "locomotion.json", "mapdistancefix.json", "mas_config.json5",
     "moreculling.toml", "notenoughanimations.json", "purescale.json", "resource_backpacks/*", "respackopts/*",
