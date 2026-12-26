@@ -23,3 +23,7 @@ mods/spell_power-fabric-1.6.2+26.3.jar | 5b59aa59eb9ab307a5543d1556725f4187853eb
 mods/structure_pool_api-fabric-1.3.0+26.3.jar | 1b0a4ed5f7800ea0641cafb086ed0618dc328874 | https://cdn.modrinth.com/data/LrYZi08Q/versions/Zxs162Py/structure_pool_api-fabric-1.3.0%2B26.3.jar
 mods/trinkets-4.2.1+26.3.jar | 134fa691e3afac2236bd72e8a07ebfeabaacd531 | https://cdn.modrinth.com/data/XaT8sLP6/versions/lVR1OKgV/trinkets-4.2.1%2B26.3.jar
 mods/wizards-fabric-3.1.4+26.3.jar | d068d42039c59811fa5e7b2ac3fd21e990510548 | https://cdn.modrinth.com/data/NkGaQMDA/versions/KQuYpfVP/wizards-fabric-3.1.4%2B26.3.jar
+mods/Terralith_26.3_v2.6.5+26.3.jar | 725bd469bc72d6e366ecbf4818e0438524ca5741 | https://cdn.modrinth.com/data/8oi3bsk5/versions/aGE3hYAA/Terralith_26.3_v2.6.5%2B26.3.jar
+mods/tectonic-3.0.32-fabric-26.3.jar | 0e02092d3756126354a6320147a22f9d78305929 | https://cdn.modrinth.com/data/lWDHr9jE/versions/tRBGDcCT/tectonic-3.0.32-fabric-26.3.jar
+mods/lithostitched-2.0.8-fabric-26.3.jar | fd225c6407c1e104c70be0d35ffd9f6ae241eb77 | https://cdn.modrinth.com/data/XaDC71GB/versions/bP80o08Y/lithostitched-2.0.8-fabric-26.3.jar
+mods/apollib-1.2.4-fabric-26.3.jar | d8db82ab11a0cab00e1973a7b2b64d50241684c8 | https://cdn.modrinth.com/data/VDI2Ytax/versions/oRDWLnuC/apollib-1.2.4-fabric-26.3.jar
