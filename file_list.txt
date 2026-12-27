@@ -104,3 +104,7 @@ mods/apollib-1.2.4-fabric-26.3.jar
 mods/armory-fabric-1.5.3+26.3.jar
 mods/jewelry-fabric-2.5.1+26.3.jar
 mods/arsenal-fabric-1.5.1+26.3.jar
+mods/wunderlib-26.3.3.jar
+mods/worldweaver-26.3.10.jar
+mods/bclib-26.3.8.jar
+mods/better-end-26.3.17.jar

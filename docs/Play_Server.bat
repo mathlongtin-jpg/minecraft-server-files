@@ -13,6 +13,8 @@ exit /b
 # 1. CONFIGURATION
 $repoRawUrl = "https://raw.githubusercontent.com/mathlongtin-jpg/minecraft-server-files/main"
 $mcPath = "$env:APPDATA\.minecraft"
+# The progress bar makes large downloads many times slower.
+$ProgressPreference = "SilentlyContinue"
 
 # Enable GUI elements
 Add-Type -AssemblyName System.Windows.Forms
@@ -242,6 +244,7 @@ if ($missingFiles.Count -gt 0) {
     $c = Read-Host " > Download $($missingFiles.Count) missing server files? (Y/N)"
     if ($c -eq 'Y') {
         $failedFiles = @()
+        Write-Host "   Some files are large (up to 100 MB). Please wait until it is done." -ForegroundColor Gray
         foreach ($file in $missingFiles) {
             $url = "$repoRawUrl/$($file.Replace(' ', '%20'))"
             if ($official.ContainsKey($file)) { $url = $official[$file].Url }

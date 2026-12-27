@@ -30,3 +30,7 @@ mods/apollib-1.2.4-fabric-26.3.jar | d8db82ab11a0cab00e1973a7b2b64d50241684c8 | 
 mods/armory-fabric-1.5.3+26.3.jar | 0e915a3a971f6343a3ac5268ca8b40b8b68ec99e | https://cdn.modrinth.com/data/PJvJUdGw/versions/HbxeYqla/armory-fabric-1.5.3%2B26.3.jar
 mods/jewelry-fabric-2.5.1+26.3.jar | 3b7acf0d241aa934e00efd95b09a0fe0d507b76d | https://cdn.modrinth.com/data/sNJAIjUm/versions/xpXy6vPf/jewelry-fabric-2.5.1%2B26.3.jar
 mods/arsenal-fabric-1.5.1+26.3.jar | bafaed8ace7bc6a277d76d0766ad84951e817c05 | https://cdn.modrinth.com/data/LiP9Q3KV/versions/wb7KcnBT/arsenal-fabric-1.5.1%2B26.3.jar
+mods/wunderlib-26.3.3.jar | cf428b9c1ec72c7415e032ad1aafe886ee6fc55e | https://cdn.modrinth.com/data/HZmhgdJk/versions/TX9uQKoT/wunderlib-26.3.3.jar
+mods/worldweaver-26.3.10.jar | 14a5f8e70a07a7497c302351518a1065701091d3 | https://cdn.modrinth.com/data/R8uGDQpB/versions/5E6VQBcw/worldweaver-26.3.10.jar
+mods/bclib-26.3.8.jar | e2b1b6670e173fe1638bc5fbd757590f875281e0 | https://cdn.modrinth.com/data/7bdKEtKC/versions/TPR7JYHZ/bclib-26.3.8.jar
+mods/better-end-26.3.17.jar | 36f88fb527e6114ac8c95191b5b971aad766706a | https://cdn.modrinth.com/data/IcERKldh/versions/WgqAjUQv/better-end-26.3.17.jar
