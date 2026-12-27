@@ -34,3 +34,4 @@ mods/wunderlib-26.3.3.jar | cf428b9c1ec72c7415e032ad1aafe886ee6fc55e | https://c
 mods/worldweaver-26.3.10.jar | 14a5f8e70a07a7497c302351518a1065701091d3 | https://cdn.modrinth.com/data/R8uGDQpB/versions/5E6VQBcw/worldweaver-26.3.10.jar
 mods/bclib-26.3.8.jar | e2b1b6670e173fe1638bc5fbd757590f875281e0 | https://cdn.modrinth.com/data/7bdKEtKC/versions/TPR7JYHZ/bclib-26.3.8.jar
 mods/better-end-26.3.17.jar | 36f88fb527e6114ac8c95191b5b971aad766706a | https://cdn.modrinth.com/data/IcERKldh/versions/WgqAjUQv/better-end-26.3.17.jar
+mods/better-nether-26.3.13.jar | 81a815ec0b3ee8b4d6c34d739aa76ef44dfcd27c | https://cdn.modrinth.com/data/fxX3RlL5/versions/TfhAE1Xc/better-nether-26.3.13.jar

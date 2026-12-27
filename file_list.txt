@@ -108,3 +108,4 @@ mods/wunderlib-26.3.3.jar
 mods/worldweaver-26.3.10.jar
 mods/bclib-26.3.8.jar
 mods/better-end-26.3.17.jar
+mods/better-nether-26.3.13.jar
