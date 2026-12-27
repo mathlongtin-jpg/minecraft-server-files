@@ -27,3 +27,6 @@ mods/Terralith_26.3_v2.6.5+26.3.jar | 725bd469bc72d6e366ecbf4818e0438524ca5741 |
 mods/tectonic-3.0.32-fabric-26.3.jar | 0e02092d3756126354a6320147a22f9d78305929 | https://cdn.modrinth.com/data/lWDHr9jE/versions/tRBGDcCT/tectonic-3.0.32-fabric-26.3.jar
 mods/lithostitched-2.0.8-fabric-26.3.jar | fd225c6407c1e104c70be0d35ffd9f6ae241eb77 | https://cdn.modrinth.com/data/XaDC71GB/versions/bP80o08Y/lithostitched-2.0.8-fabric-26.3.jar
 mods/apollib-1.2.4-fabric-26.3.jar | d8db82ab11a0cab00e1973a7b2b64d50241684c8 | https://cdn.modrinth.com/data/VDI2Ytax/versions/oRDWLnuC/apollib-1.2.4-fabric-26.3.jar
+mods/armory-fabric-1.5.3+26.3.jar | 0e915a3a971f6343a3ac5268ca8b40b8b68ec99e | https://cdn.modrinth.com/data/PJvJUdGw/versions/HbxeYqla/armory-fabric-1.5.3%2B26.3.jar
+mods/jewelry-fabric-2.5.1+26.3.jar | 3b7acf0d241aa934e00efd95b09a0fe0d507b76d | https://cdn.modrinth.com/data/sNJAIjUm/versions/xpXy6vPf/jewelry-fabric-2.5.1%2B26.3.jar
+mods/arsenal-fabric-1.5.1+26.3.jar | bafaed8ace7bc6a277d76d0766ad84951e817c05 | https://cdn.modrinth.com/data/LiP9Q3KV/versions/wb7KcnBT/arsenal-fabric-1.5.1%2B26.3.jar

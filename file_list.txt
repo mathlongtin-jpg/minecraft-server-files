@@ -101,3 +101,6 @@ mods/Terralith_26.3_v2.6.5+26.3.jar
 mods/tectonic-3.0.32-fabric-26.3.jar
 mods/lithostitched-2.0.8-fabric-26.3.jar
 mods/apollib-1.2.4-fabric-26.3.jar
+mods/armory-fabric-1.5.3+26.3.jar
+mods/jewelry-fabric-2.5.1+26.3.jar
+mods/arsenal-fabric-1.5.1+26.3.jar
