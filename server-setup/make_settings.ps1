@@ -12,7 +12,8 @@ $skip = @(
     "moreculling.toml", "notenoughanimations.json", "purescale.json", "resource_backpacks/*", "respackopts/*",
     "rustling_leaves-client.toml", "skinlayers.json", "transition.json", "trender.json", "twod_projectiles.json5",
     "visual-snowy-leaves.json", "voicechat/*", "waystones-common.toml", "xaero*",
-    "sodium-fingerprint.json", "morphquest-*-set.txt", "punchy_moves/tutorial_seen_v1", "server-pack-settings.txt",
+    "sodium-fingerprint.json", "morphquest-*-set.txt", "questwheel-*-set.txt", "server-pack-settings.txt",
+    "punchy/triggerable-keybindings.json",
     "streamsreflowing/bank_*", "*.bak"
 )
 $work = Join-Path $env:TEMP ("pack-settings-" + [guid]::NewGuid().ToString("N"))
@@ -27,10 +28,18 @@ foreach ($f in Get-ChildItem $root -Recurse -File) {
     Copy-Item $f.FullName $dest
     $names += "config/$rel"
 }
-# V belongs to calling dragons, not to the Punchy Moves camera. The last server played is nobody's business.
-$opt = [System.IO.File]::ReadAllLines("$mc\options.txt") | ForEach-Object {
+# punchy_moves/tutorial_seen_v1 is packed on purpose: it keeps Punchy's welcome window away from new players.
+if (-not (Test-Path "$work\config\punchy_moves\tutorial_seen_v1")) { throw "punchy_moves/tutorial_seen_v1 is missing: new players would get Punchy's welcome window" }
+# New players start over the shoulder, even if the pack owner last played in first person.
+$ss = "$work\config\shouldersurfing-client.toml"
+[System.IO.File]::WriteAllText($ss, ([System.IO.File]::ReadAllText($ss) -replace 'default_perspective = "\w+"', 'default_perspective = "SHOULDER_SURFING"'))
+# The quest wheel is drawn flat: Spatial GUI would move it away from the middle of the screen.
+$sg = [System.IO.File]::ReadAllText("$work\config\spatial-gui.json5")
+if ($sg -notmatch 'questwheel\.client\.WheelScreen"\s*[,\]]') { [System.IO.File]::WriteAllText("$work\config\spatial-gui.json5", ($sg -replace 'disabledScreens: \[', "disabledScreens: [`n`t`t`"questwheel.client.WheelScreen`",")) }
+# The keys are left out: players get the default ones, and Quest Wheel settles the clashes at the first start.
+# The last server played is nobody's business.
+$opt = [System.IO.File]::ReadAllLines("$mc\options.txt") | Where-Object { $_ -notlike "key_*" } | ForEach-Object {
     if ($_ -like "lastServer:*") { "lastServer:" }
-    elseif ($_ -eq "key_key.punchy_moves.camera_toggle_v:key.keyboard.v") { "key_key.punchy_moves.camera_toggle_v:key.keyboard.unknown" }
     else { $_ }
 }
 [System.IO.File]::WriteAllLines("$work\options.txt", [string[]]$opt, (New-Object System.Text.UTF8Encoding($false)))
