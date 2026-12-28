@@ -119,4 +119,5 @@ mods/particular-26.3-Fabric-1.6.3.jar
 mods/wakes-0.7.3+26.3.jar
 mods/baguettelib-26.3-Fabric-2.0.9.jar
 mods/studious-keybinds.jar
-mods/quest-wheel-1.1.0+26.3.jar
+mods/quest-wheel-1.2.0+26.3.jar
+mods/jacaranda-1.2.0-fabric-26.3.jar

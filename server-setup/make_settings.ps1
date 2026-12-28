@@ -36,6 +36,12 @@ $ss = "$work\config\shouldersurfing-client.toml"
 # The quest wheel is drawn flat: Spatial GUI would move it away from the middle of the screen.
 $sg = [System.IO.File]::ReadAllText("$work\config\spatial-gui.json5")
 if ($sg -notmatch 'questwheel\.client\.WheelScreen"\s*[,\]]') { [System.IO.File]::WriteAllText("$work\config\spatial-gui.json5", ($sg -replace 'disabledScreens: \[', "disabledScreens: [`n`t`t`"questwheel.client.WheelScreen`",")) }
+# Jacaranda (weapon auras) is drawn flat too, and always gets the server's own settings, so that everybody sees the same effects.
+$sg = [System.IO.File]::ReadAllText("$work\config\spatial-gui.json5")
+if ($sg -notmatch 'JacarandaScreen"\s*[,\]]') { [System.IO.File]::WriteAllText("$work\config\spatial-gui.json5", ($sg -replace 'disabledScreens: \[', "disabledScreens: [`n`t`t`"dev.jacaranda.mc.ui.JacarandaScreen`",")) }
+New-Item -ItemType Directory -Force "$work\config\jacaranda" | Out-Null
+Copy-Item "$PSScriptRoot\jacaranda.json" "$work\config\jacaranda\jacaranda.json" -Force
+if ($names -notcontains "config/jacaranda/jacaranda.json") { $names += "config/jacaranda/jacaranda.json" }
 # The keys are left out: players get the default ones, and Quest Wheel settles the clashes at the first start.
 # The last server played is nobody's business.
 $opt = [System.IO.File]::ReadAllLines("$mc\options.txt") | Where-Object { $_ -notlike "key_*" } | ForEach-Object {

@@ -44,3 +44,4 @@ mods/particular-26.3-Fabric-1.6.3.jar | 11e8a14215306e3708cb94cb8f7a77ed6eb0f17e
 mods/wakes-0.7.3+26.3.jar | 749d7198b0d97e35a563c412df5a4108647187a5 | https://cdn.modrinth.com/data/dlNu0RQY/versions/8kcYA6A0/wakes-0.7.3%2B26.3.jar
 mods/baguettelib-26.3-Fabric-2.0.9.jar | 5b5cf7b44aa99e7b47444dc8e1b8a2e46f1d22c2 | https://cdn.modrinth.com/data/OfKzpbRU/versions/JRdDTG3M/baguettelib-26.3-Fabric-2.0.9.jar
 mods/studious-keybinds.jar | c4fe71ee155d837f99b014bd49fbe99d517367ff | https://edge.forgecdn.net/files/9087/802/studious-keybinds.jar
+mods/jacaranda-1.2.0-fabric-26.3.jar | ea7137894fb713ac6010d1dd97fbbb76647e2585 | https://cdn.modrinth.com/data/yLDE8hgv/versions/4nmPbtLc/jacaranda-1.2.0-fabric-26.3.jar
