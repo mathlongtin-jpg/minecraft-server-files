@@ -45,3 +45,4 @@ mods/wakes-0.7.3+26.3.jar | 749d7198b0d97e35a563c412df5a4108647187a5 | https://c
 mods/baguettelib-26.3-Fabric-2.0.9.jar | 5b5cf7b44aa99e7b47444dc8e1b8a2e46f1d22c2 | https://cdn.modrinth.com/data/OfKzpbRU/versions/JRdDTG3M/baguettelib-26.3-Fabric-2.0.9.jar
 mods/studious-keybinds.jar | c4fe71ee155d837f99b014bd49fbe99d517367ff | https://edge.forgecdn.net/files/9087/802/studious-keybinds.jar
 mods/jacaranda-1.2.0-fabric-26.3.jar | ea7137894fb713ac6010d1dd97fbbb76647e2585 | https://cdn.modrinth.com/data/yLDE8hgv/versions/4nmPbtLc/jacaranda-1.2.0-fabric-26.3.jar
+mods/weaponmaster_ydm-4.4.4-fabric.jar | 6e393e646f40e426851255f1673a26d64d4bf53e | https://cdn.modrinth.com/data/qi1sj2da/versions/M0qt6sse/weaponmaster_ydm-4.4.4-fabric.jar
