@@ -63,3 +63,4 @@ mods/tooltrims-2.0.16+tt3.0.x+mc26.3.jar | 95965df524a011de9555747e60cde79000ca8
 mods/BadOptimizations-3.0.3-26.1-4.jar | 483298522b28c2248294211075c22edec227eaf4 | https://cdn.modrinth.com/data/g96Z4WVZ/versions/1Lk71gxV/BadOptimizations-3.0.3-26.1-4.jar
 mods/shulkerboxtooltip-fabric-5.4.3+26.3.jar | e81054001c0899e5c0689418f4272977fe6b0bf6 | https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar
 mods/visuality-0.8.0+26.4.jar | 6ae9c92a8ee1b01fa41f9e691958150384471b4a | https://cdn.modrinth.com/data/rI0hvYcd/versions/uSsqGbKU/visuality-0.8.0%2B26.4.jar
+mods/tru.e-ending-1.1.4d.jar | a8d71de002b99d9bec948199f0d9335bf348758d | https://cdn.modrinth.com/data/MCnBYP0b/versions/A6RPFMyf/tru.e-ending-1.1.4d.jar
