@@ -359,6 +359,8 @@ try {
         $hash = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA1).Hash
         $dest = "$mcPath\$($rel.Replace('/', '\'))"
         if ((Test-Path -LiteralPath $dest) -and $applied[$rel] -eq $hash) { continue }
+        # The shader is only chosen for a player at the first install. After that it is their own choice.
+        if ($rel -eq "config/iris.properties" -and (Test-Path -LiteralPath $dest) -and $applied.ContainsKey($rel)) { continue }
         $todo += [pscustomobject]@{ Rel = $rel; Hash = $hash; Src = $f.FullName; Dest = $dest }
     }
     if ($todo.Count -eq 0) {

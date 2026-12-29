@@ -33,6 +33,9 @@ if (-not (Test-Path "$work\config\punchy_moves\tutorial_seen_v1")) { throw "punc
 # New players start over the shoulder, even if the pack owner last played in first person.
 $ss = "$work\config\shouldersurfing-client.toml"
 [System.IO.File]::WriteAllText($ss, ([System.IO.File]::ReadAllText($ss) -replace 'default_perspective = "\w+"', 'default_perspective = "SHOULDER_SURFING"'))
+# New players start with this shader, whatever the pack owner uses.
+$ir = "$work\config\iris.properties"
+[System.IO.File]::WriteAllText($ir, ([System.IO.File]::ReadAllText($ir) -replace '(?m)^shaderPack=[^\r\n]*', 'shaderPack=ComplementaryReimagined_r5.10.1.zip' -replace '(?m)^enableShaders=[^\r\n]*', 'enableShaders=true'))
 # The quest wheel is drawn flat: Spatial GUI would move it away from the middle of the screen.
 $sg = [System.IO.File]::ReadAllText("$work\config\spatial-gui.json5")
 if ($sg -notmatch 'questwheel\.client\.WheelScreen"\s*[,\]]') { [System.IO.File]::WriteAllText("$work\config\spatial-gui.json5", ($sg -replace 'disabledScreens: \[', "disabledScreens: [`n`t`t`"questwheel.client.WheelScreen`",")) }

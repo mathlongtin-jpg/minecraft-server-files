@@ -79,6 +79,7 @@ mods/craftedcore-fabric-8.3.2.jar
 mods/JustQuests-fabric-26.3-7.5.0.jar
 mods/ShoulderSurfing-Fabric-26.3-5.4.1.jar
 shaderpacks/ComplementaryUnbound_r5.10.1.zip
+shaderpacks/ComplementaryReimagined_r5.10.1.zip
 mods/archers-fabric-3.1.4+26.3.jar
 mods/armor_model_api-fabric-1.1.2+26.3.jar
 mods/bundle-api-fabric-5.0.0+26.3.jar

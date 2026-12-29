@@ -6,6 +6,7 @@ mods/craftedcore-fabric-8.3.2.jar | 6ab7b2056415d4cbf2438c3e9694a06d6ebdefbf | h
 mods/JustQuests-fabric-26.3-7.5.0.jar | 4c5bb5662c859a8b54fe1485ffdcc7288ca7eb7d | https://cdn.modrinth.com/data/dHVehhni/versions/BndhZu3b/JustQuests-fabric-26.3-7.5.0.jar
 mods/ShoulderSurfing-Fabric-26.3-5.4.1.jar | e07d623faeb59db9c1785fad98b51b104ec2b716 | https://cdn.modrinth.com/data/kepjj2sy/versions/kETdXA5c/ShoulderSurfing-Fabric-26.3-5.4.1.jar
 shaderpacks/ComplementaryUnbound_r5.10.1.zip | 25b3b06a6101c1e401e1d4074beaa9b23fe77cc5 | https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip
+shaderpacks/ComplementaryReimagined_r5.10.1.zip | 7fc947d1e7032616e39d6adf8a7c5e6fc171b807 | https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip
 mods/archers-fabric-3.1.4+26.3.jar | 4881abae4b3bfa38188b530768c9145190323013 | https://cdn.modrinth.com/data/QgooUXAJ/versions/SXwTz6Sf/archers-fabric-3.1.4%2B26.3.jar
 mods/armor_model_api-fabric-1.1.2+26.3.jar | ad42a4703f3b3dd2151c5a8269868308af37bf87 | https://cdn.modrinth.com/data/onz2NN2n/versions/1smYVF1k/armor_model_api-fabric-1.1.2%2B26.3.jar
 mods/bundle-api-fabric-5.0.0+26.3.jar | 7883e38c21bcfc97503848796f26e1998ec7b9fe | https://cdn.modrinth.com/data/n8QN6Z1a/versions/mQ3mo5tp/bundle-api-fabric-5.0.0%2B26.3.jar
