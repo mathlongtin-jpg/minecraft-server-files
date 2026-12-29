@@ -119,7 +119,12 @@ mods/particular-26.3-Fabric-1.6.3.jar
 mods/wakes-0.7.3+26.3.jar
 mods/baguettelib-26.3-Fabric-2.0.9.jar
 mods/studious-keybinds.jar
-mods/quest-wheel-1.6.0+26.3.jar
+mods/quest-wheel-1.7.0+26.3.jar
+mods/skinlayers3d-fabric-1.12.0-mc26.3.jar
+mods/continuity-3.0.1+26.3.jar
+mods/sound-physics-remastered-fabric-1.5.5+26.3.jar
+mods/voicechat-fabric-2.6.28+26.3.jar
+mods/fancy-door-anim-1.4.2.jar
 mods/jacaranda-1.2.0-fabric-26.3.jar
 mods/weaponmaster_ydm-4.4.4-fabric.jar
 mods/geckolib-fabric-26.3-5.5.7.jar

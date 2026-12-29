@@ -429,12 +429,15 @@ function ConvertTo-PackJson($arr) {
 }
 
 $packOrder = @()
+$modPacks = @()
 $oldPacks = @()
 $droppedPacks = @()
 try {
     $orderRaw = (Invoke-WebRequest -Uri "$repoRawUrl/ResourcePackOrder.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
     $packOrder = @($orderRaw -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" -and -not $_.StartsWith("#") })
     $oldPacks = @($orderRaw -split "`n" | Where-Object { $_ -like "# Older Minecraft:*" } | ForEach-Object { $_.Split(":", 2)[1].Trim() })
+    # "# From a mod: continuity:default" is a pack inside a mod; the name before the colon is the mod.
+    $modPacks = @($orderRaw -split "`n" | Where-Object { $_ -like "# From a mod:*" } | ForEach-Object { $_.Split(":", 2)[1].Trim() })
     $droppedPacks = @($orderRaw -split "`n" | Where-Object { $_ -like "# Dropped:*" } | ForEach-Object { "file/" + $_.Split(":", 2)[1].Trim() })
 } catch {
     Write-Host "`n [!] Could not fetch the resource pack order; skipping." -ForegroundColor Yellow
@@ -448,7 +451,7 @@ if ($packOrder.Count -gt 0) {
         Read-Host "   Press Enter once Minecraft is closed"
     }
 
-    $ours = @()
+    $ours = @($modPacks | Where-Object { Test-Path "$mcPath\mods\$($_.Split(':')[0])-*.jar" })
     for ($i = $packOrder.Count - 1; $i -ge 0; $i--) {
         if (Test-Path "$mcPath\resourcepacks\$($packOrder[$i])") { $ours += "file/$($packOrder[$i])" }
     }
@@ -470,7 +473,7 @@ if ($packOrder.Count -gt 0) {
     }
     # A pack made for an older Minecraft stays off unless it is in this list. A pack that does fit must NOT be in it:
     # the game would then only take it off the list and leave the pack off until the next start.
-    $newIncompat = @(Get-PackList $optLines "incompatibleResourcePacks" | Where-Object { $ours -notcontains $_ }) + @($ours | Where-Object { $oldPacks -contains $_.Substring(5) })
+    $newIncompat = @(Get-PackList $optLines "incompatibleResourcePacks" | Where-Object { $ours -notcontains $_ }) + @($ours | Where-Object { $oldPacks -contains ($_ -replace '^file/', '') })
 
     $rpLine = "resourcePacks:" + (ConvertTo-PackJson $newPacks)
     $icLine = "incompatibleResourcePacks:" + (ConvertTo-PackJson $newIncompat)
@@ -486,7 +489,7 @@ if ($packOrder.Count -gt 0) {
     [System.IO.File]::WriteAllLines($optionsPath, $out, (New-Object System.Text.UTF8Encoding($false)))
 
     Write-Host "`n [OK] Resource packs enabled (top = highest priority):" -ForegroundColor Green
-    for ($i = $ours.Count - 1; $i -ge 0; $i--) { Write-Host "     $($ours[$i].Substring(5))" -ForegroundColor Gray }
+    for ($i = $ours.Count - 1; $i -ge 0; $i--) { Write-Host "     $($ours[$i] -replace '^file/', '')" -ForegroundColor Gray }
 }
 
 # --- STEP 5: ADD THE SERVER TO THE MULTIPLAYER LIST AND SHOW ITS ADDRESS ---

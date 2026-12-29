@@ -54,3 +54,8 @@ resourcepacks/HyperPunchy-v2.8.zip | 13086519e82092678ef150513ac55f3e72a19a68 | 
 resourcepacks/Drigo_3D_Lanterns_x_Punchy-1.1.0.zip | be467ad8ed1d7823e13c3d61361aa70ff74dd6aa | https://cdn.modrinth.com/data/X4S78Ho4/versions/QOcINZ2E/Drigo%203D%20Lantern%27s%20x%20Punchy.zip
 resourcepacks/RAYs_3D_Ladders_v2.5.zip | 2c9bc5c3dcc2955e8452c8abd7eac55a7ef56995 | https://cdn.modrinth.com/data/Uupo7yGf/versions/6ubKzVD3/RAYs_3D_Ladders_v2.5.zip
 resourcepacks/RAYs_3D_Rails_v3.8.zip | d49975ac99f20b4dd933fd6e42a496a4f50a6abc | https://cdn.modrinth.com/data/jKa9Ievs/versions/1kzNAKfd/RAYs_3D_Rails_v3.8.zip
+mods/skinlayers3d-fabric-1.12.0-mc26.3.jar | 06f985924f9aff15ce3c65b4fa70f262ad08eacf | https://cdn.modrinth.com/data/zV5r3pPn/versions/Dt9uLOmM/skinlayers3d-fabric-1.12.0-mc26.3.jar
+mods/continuity-3.0.1+26.3.jar | 63d51781b2c87e3b4b4ca98a133db8c98d3f2afb | https://cdn.modrinth.com/data/1IjD5062/versions/Jt2sCWTQ/continuity-3.0.1%2B26.3.jar
+mods/sound-physics-remastered-fabric-1.5.5+26.3.jar | 10720a0e64351341afced0dbb07cbcda6fb6ec10 | https://cdn.modrinth.com/data/qyVF9oeo/versions/JETFdFk8/sound-physics-remastered-fabric-1.5.5%2B26.3.jar
+mods/voicechat-fabric-2.6.28+26.3.jar | e61125ab74c9e7fc9b00ed7e585508710516e623 | https://cdn.modrinth.com/data/9eGKb6K1/versions/6mgv79ZZ/voicechat-fabric-2.6.28%2B26.3.jar
+mods/fancy-door-anim-1.4.2.jar | 8082e8e1d052593a62bbcb7a8913cb0340d62c07 | https://cdn.modrinth.com/data/gQIpdGQl/versions/edndyLAk/fancy-door-anim-1.4.2.jar

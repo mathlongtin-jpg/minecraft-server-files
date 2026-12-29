@@ -10,7 +10,7 @@ $skip = @(
     "configured-client.properties", "do_a_barrel_roll-*", "firstperson.json", "inventory_*", "justzoom/*",
     "legacy-freecam.json5", "libjf-*", "locomotion.json", "mapdistancefix.json", "mas_config.json5",
     "moreculling.toml", "notenoughanimations.json", "purescale.json", "resource_backpacks/*", "respackopts/*",
-    "rustling_leaves-client.toml", "requiredmods.json", "skinlayers.json", "transition.json", "trender.json", "twod_projectiles.json5",
+    "rustling_leaves-client.toml", "requiredmods.json", "transition.json", "trender.json", "twod_projectiles.json5",
     "visual-snowy-leaves.json", "voicechat/*", "waystones-common.toml", "xaero*",
     "sodium-fingerprint.json", "morphquest-*-set.txt", "questwheel-*-set.txt", "server-pack-settings.txt",
     "punchy/triggerable-keybindings.json",
@@ -42,6 +42,10 @@ if ($sg -notmatch 'questwheel\.client\.WheelScreen"\s*[,\]]') { [System.IO.File]
 # Jacaranda (weapon auras) is drawn flat too, and always gets the server's own settings, so that everybody sees the same effects.
 $sg = [System.IO.File]::ReadAllText("$work\config\spatial-gui.json5")
 if ($sg -notmatch 'JacarandaScreen"\s*[,\]]') { [System.IO.File]::WriteAllText("$work\config\spatial-gui.json5", ($sg -replace 'disabledScreens: \[', "disabledScreens: [`n`t`t`"dev.jacaranda.mc.ui.JacarandaScreen`",")) }
+# The voice chat menus are drawn flat: tilted, their text runs off the screen. List: server-setup\flat-voice-screens.txt.
+$sg = [System.IO.File]::ReadAllText("$work\config\spatial-gui.json5")
+foreach ($v in (Get-Content "$PSScriptRoot\flat-voice-screens.txt" | Where-Object { $_ -and -not $sg.Contains("`"$_`"") })) { $sg = $sg -replace 'disabledScreens: \[', "disabledScreens: [`n`t`t`"$v`"," }
+[System.IO.File]::WriteAllText("$work\config\spatial-gui.json5", $sg)
 New-Item -ItemType Directory -Force "$work\config\jacaranda" | Out-Null
 Copy-Item "$PSScriptRoot\jacaranda.json" "$work\config\jacaranda\jacaranda.json" -Force
 if ($names -notcontains "config/jacaranda/jacaranda.json") { $names += "config/jacaranda/jacaranda.json" }

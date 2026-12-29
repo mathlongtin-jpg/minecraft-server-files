@@ -4,6 +4,8 @@
 # Older Minecraft: Better_Crops_v3.zip
 # A pack that was dropped is switched off for players who still have the file (the file itself stays):
 # Dropped: p1kls_3D_Items-4.0.2.zip
+# A pack inside one of the mods, always under the others (the installer puts it lowest):
+# From a mod: continuity:default
 FA_Classic_Horses-v1.6.2.zip
 FA_All_Extensions-v1.10.3.zip
 FreshAnimations_v1.11.2.zip
