@@ -122,3 +122,5 @@ mods/studious-keybinds.jar
 mods/quest-wheel-1.5.1+26.3.jar
 mods/jacaranda-1.2.0-fabric-26.3.jar
 mods/weaponmaster_ydm-4.4.4-fabric.jar
+resourcepacks/p1kls_3D_Items-4.0.2.zip
+mods/rpg-weapons-3d-1.0.0+26.3.jar

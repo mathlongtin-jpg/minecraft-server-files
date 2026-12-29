@@ -126,7 +126,7 @@ foreach ($file in $serverFiles) {
 # C1b. Replaced mods: an old copy of a mod we ship under a new name would make
 # the game refuse to start (two copies of one mod), so remove old copies outright.
 # Also removes mods that were dropped from the pack.
-$replacedPatterns = @("RequiredMods-*.jar", "rustling_leaves-*.jar", "diorama-*.jar", "isleofberk-fabric-*.jar", "ShoulderSurfing-*.jar", "morphquest-*.jar", "quest-wheel-*.jar", "walkers-fabric-*.jar", "craftedcore-fabric-*.jar", "JustQuests-fabric-*.jar", "punchy-moves-*.jar", "skybox-overhaul-*.jar", "elytratrails-*.jar", "elytra_physics-*.jar")
+$replacedPatterns = @("RequiredMods-*.jar", "rustling_leaves-*.jar", "diorama-*.jar", "isleofberk-fabric-*.jar", "ShoulderSurfing-*.jar", "morphquest-*.jar", "quest-wheel-*.jar", "rpg-weapons-3d-*.jar", "walkers-fabric-*.jar", "craftedcore-fabric-*.jar", "JustQuests-fabric-*.jar", "punchy-moves-*.jar", "skybox-overhaul-*.jar", "elytratrails-*.jar", "elytra_physics-*.jar")
 foreach ($pattern in $replacedPatterns) {
     if (Test-Path "$mcPath\mods") {
         Get-ChildItem "$mcPath\mods" -Filter $pattern | ForEach-Object {
