@@ -59,3 +59,7 @@ mods/continuity-3.0.1+26.3.jar | 63d51781b2c87e3b4b4ca98a133db8c98d3f2afb | http
 mods/sound-physics-remastered-fabric-1.5.5+26.3.jar | 10720a0e64351341afced0dbb07cbcda6fb6ec10 | https://cdn.modrinth.com/data/qyVF9oeo/versions/JETFdFk8/sound-physics-remastered-fabric-1.5.5%2B26.3.jar
 mods/voicechat-fabric-2.6.28+26.3.jar | e61125ab74c9e7fc9b00ed7e585508710516e623 | https://cdn.modrinth.com/data/9eGKb6K1/versions/6mgv79ZZ/voicechat-fabric-2.6.28%2B26.3.jar
 mods/fancy-door-anim-1.4.2.jar | 8082e8e1d052593a62bbcb7a8913cb0340d62c07 | https://cdn.modrinth.com/data/gQIpdGQl/versions/edndyLAk/fancy-door-anim-1.4.2.jar
+mods/tooltrims-2.0.16+tt3.0.x+mc26.3.jar | 95965df524a011de9555747e60cde79000ca8f89 | https://cdn.modrinth.com/data/GqdixiwC/versions/fJcwwj19/tooltrims-2.0.16%2Btt3.0.x%2Bmc26.3.jar
+mods/BadOptimizations-3.0.3-26.1-4.jar | 483298522b28c2248294211075c22edec227eaf4 | https://cdn.modrinth.com/data/g96Z4WVZ/versions/1Lk71gxV/BadOptimizations-3.0.3-26.1-4.jar
+mods/shulkerboxtooltip-fabric-5.4.3+26.3.jar | e81054001c0899e5c0689418f4272977fe6b0bf6 | https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar
+mods/visuality-0.8.0+26.4.jar | 6ae9c92a8ee1b01fa41f9e691958150384471b4a | https://cdn.modrinth.com/data/rI0hvYcd/versions/uSsqGbKU/visuality-0.8.0%2B26.4.jar
