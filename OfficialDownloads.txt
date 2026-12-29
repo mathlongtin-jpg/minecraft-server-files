@@ -46,4 +46,8 @@ mods/baguettelib-26.3-Fabric-2.0.9.jar | 5b5cf7b44aa99e7b47444dc8e1b8a2e46f1d22c
 mods/studious-keybinds.jar | c4fe71ee155d837f99b014bd49fbe99d517367ff | https://edge.forgecdn.net/files/9087/802/studious-keybinds.jar
 mods/jacaranda-1.2.0-fabric-26.3.jar | ea7137894fb713ac6010d1dd97fbbb76647e2585 | https://cdn.modrinth.com/data/yLDE8hgv/versions/4nmPbtLc/jacaranda-1.2.0-fabric-26.3.jar
 mods/weaponmaster_ydm-4.4.4-fabric.jar | 6e393e646f40e426851255f1673a26d64d4bf53e | https://cdn.modrinth.com/data/qi1sj2da/versions/M0qt6sse/weaponmaster_ydm-4.4.4-fabric.jar
-resourcepacks/p1kls_3D_Items-4.0.2.zip | ed4d64a8aa929236973e66bf6dd3b3b41123db90 | https://cdn.modrinth.com/data/GkQMxGSm/versions/GaCryZnJ/%C2%A72p1kl%27s%203D%20Items%C2%A7r%C2%A70.zip
+resourcepacks/Actually_3D_Stuff-1.5.zip | f1a414190b379292602a3f01c0add6e733fe3849 | https://cdn.modrinth.com/data/405SacPR/versions/4V80raWR/Actually%203D%20Stuff.zip
+resourcepacks/HyperPunchy-v2.8.zip | 13086519e82092678ef150513ac55f3e72a19a68 | https://cdn.modrinth.com/data/NVBMhec4/versions/kZtBCHN5/HyperPunchy-v2.8.zip
+resourcepacks/Drigo_3D_Lanterns_x_Punchy-1.1.0.zip | be467ad8ed1d7823e13c3d61361aa70ff74dd6aa | https://cdn.modrinth.com/data/X4S78Ho4/versions/QOcINZ2E/Drigo%203D%20Lantern%27s%20x%20Punchy.zip
+resourcepacks/RAYs_3D_Ladders_v2.5.zip | 2c9bc5c3dcc2955e8452c8abd7eac55a7ef56995 | https://cdn.modrinth.com/data/Uupo7yGf/versions/6ubKzVD3/RAYs_3D_Ladders_v2.5.zip
+resourcepacks/RAYs_3D_Rails_v3.8.zip | d49975ac99f20b4dd933fd6e42a496a4f50a6abc | https://cdn.modrinth.com/data/jKa9Ievs/versions/1kzNAKfd/RAYs_3D_Rails_v3.8.zip

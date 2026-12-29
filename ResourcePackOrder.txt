@@ -2,6 +2,8 @@
 # Use the exact file names from the resourcepacks folder. Lines starting with # are ignored.
 # A pack made for an older Minecraft also needs a line like the next one (only those: it would switch off a pack that fits).
 # Older Minecraft: Better_Crops_v3.zip
+# A pack that was dropped is switched off for players who still have the file (the file itself stays):
+# Dropped: p1kls_3D_Items-4.0.2.zip
 FA_Classic_Horses-v1.6.2.zip
 FA_All_Extensions-v1.10.3.zip
 FreshAnimations_v1.11.2.zip
@@ -9,4 +11,8 @@ Fluid_and_Foolish-1.0.1.zip
 Better_Crops_v3.zip
 rainbows-foliage-polytone-edition-v2.2.zip
 Nature X 26.0.1.zip
-p1kls_3D_Items-4.0.2.zip
+Actually_3D_Stuff-1.5.zip
+HyperPunchy-v2.8.zip
+Drigo_3D_Lanterns_x_Punchy-1.1.0.zip
+RAYs_3D_Ladders_v2.5.zip
+RAYs_3D_Rails_v3.8.zip

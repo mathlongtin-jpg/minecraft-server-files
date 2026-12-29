@@ -428,10 +428,12 @@ function ConvertTo-PackJson($arr) {
 
 $packOrder = @()
 $oldPacks = @()
+$droppedPacks = @()
 try {
     $orderRaw = (Invoke-WebRequest -Uri "$repoRawUrl/ResourcePackOrder.txt?t=$(Get-Date -UFormat %s)" -UseBasicParsing).Content
     $packOrder = @($orderRaw -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" -and -not $_.StartsWith("#") })
     $oldPacks = @($orderRaw -split "`n" | Where-Object { $_ -like "# Older Minecraft:*" } | ForEach-Object { $_.Split(":", 2)[1].Trim() })
+    $droppedPacks = @($orderRaw -split "`n" | Where-Object { $_ -like "# Dropped:*" } | ForEach-Object { "file/" + $_.Split(":", 2)[1].Trim() })
 } catch {
     Write-Host "`n [!] Could not fetch the resource pack order; skipping." -ForegroundColor Yellow
 }
@@ -453,7 +455,8 @@ if ($packOrder.Count -gt 0) {
     $optLines = @()
     if (Test-Path $optionsPath) { $optLines = [System.IO.File]::ReadAllLines($optionsPath) }
 
-    $current = @(Get-PackList $optLines "resourcePacks")
+    # A pack the server dropped is switched off; the file stays unless the player deletes it.
+    $current = @(Get-PackList $optLines "resourcePacks" | Where-Object { $droppedPacks -notcontains $_ })
     if ($current.Count -eq 0) { $current = @("vanilla", "fabric") }
     if ((@($current | Where-Object { $ours -contains $_ }) -join "|") -eq ($ours -join "|")) {
         # All on and in the right order already: leave the list as it is.
