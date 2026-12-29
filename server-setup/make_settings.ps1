@@ -10,7 +10,7 @@ $skip = @(
     "configured-client.properties", "do_a_barrel_roll-*", "firstperson.json", "inventory_*", "justzoom/*",
     "legacy-freecam.json5", "libjf-*", "locomotion.json", "mapdistancefix.json", "mas_config.json5",
     "moreculling.toml", "notenoughanimations.json", "purescale.json", "resource_backpacks/*", "respackopts/*",
-    "rustling_leaves-client.toml", "skinlayers.json", "transition.json", "trender.json", "twod_projectiles.json5",
+    "rustling_leaves-client.toml", "requiredmods.json", "skinlayers.json", "transition.json", "trender.json", "twod_projectiles.json5",
     "visual-snowy-leaves.json", "voicechat/*", "waystones-common.toml", "xaero*",
     "sodium-fingerprint.json", "morphquest-*-set.txt", "questwheel-*-set.txt", "server-pack-settings.txt",
     "punchy/triggerable-keybindings.json",
