@@ -30,6 +30,7 @@ mods/eternalnether-v26.3.0-mc26.3.x+fabric.jar
 mods/fabric-api-0.170.0+26.3.jar
 mods/fallingleavesplus-v26.3.2-mc26.3.x+fabric.jar
 mods/havingablast-0.2.5+26.3-fabric.jar
+mods/icys-better-horses-2.5.1-fab-26.3.jar
 mods/immersivepanoramas-fabric-1.2-26.3.jar
 mods/iris-fabric-1.11.7+mc26.3.jar
 mods/isleofberk-fabric-0.16.10-custom3.jar
@@ -119,7 +120,7 @@ mods/particular-26.3-Fabric-1.6.3.jar
 mods/wakes-0.7.3+26.3.jar
 mods/baguettelib-26.3-Fabric-2.0.9.jar
 mods/studious-keybinds.jar
-mods/quest-wheel-1.7.2+26.3.jar
+mods/quest-wheel-1.7.3+26.3.jar
 mods/tru.e-ending-1.1.4d.jar
 mods/tooltrims-2.0.16+tt3.0.x+mc26.3.jar
 mods/BadOptimizations-3.0.3-26.1-4.jar
@@ -139,3 +140,5 @@ resourcepacks/HyperPunchy-v2.8.zip
 resourcepacks/Drigo_3D_Lanterns_x_Punchy-1.1.0.zip
 resourcepacks/RAYs_3D_Ladders_v2.5.zip
 resourcepacks/RAYs_3D_Rails_v3.8.zip
+resourcepacks/Rays_Better_Sugarcane_v1.6.5.zip
+resourcepacks/Realistic_Light_Sources-2-fix1.zip

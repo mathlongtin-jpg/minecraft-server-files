@@ -49,6 +49,9 @@ foreach ($v in (Get-Content "$PSScriptRoot\flat-voice-screens.txt" | Where-Objec
 New-Item -ItemType Directory -Force "$work\config\jacaranda" | Out-Null
 Copy-Item "$PSScriptRoot\jacaranda.json" "$work\config\jacaranda\jacaranda.json" -Force
 if ($names -notcontains "config/jacaranda/jacaranda.json") { $names += "config/jacaranda/jacaranda.json" }
+# Better Horses: always the server's own file, so that no extra meters or perks show up at the players.
+Copy-Item "$PSScriptRoot\icys-better-horses.json" "$work\config\icys-better-horses.json" -Force
+if ($names -notcontains "config/icys-better-horses.json") { $names += "config/icys-better-horses.json" }
 # The keys are left out: players get the default ones, and Quest Wheel settles the clashes at the first start.
 # The last server played is nobody's business.
 $opt = [System.IO.File]::ReadAllLines("$mc\options.txt") | Where-Object { $_ -notlike "key_*" } | ForEach-Object {
