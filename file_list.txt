@@ -43,6 +43,7 @@ mods/naturalist-2.0.7-fabric-26.3.jar
 mods/olafsrelativeblocks-2.0.2+mc26.3.jar
 mods/placeholder-api-3.2.0+26.3.jar
 mods/polytone-26.3-6.9.1-fabric.jar
+mods/profets_backpack-1.15.3.1-26.3-fabric.jar
 mods/punchy-3.2c-fabric-26.3.jar
 mods/punchy_puppies-2.0.5-fabric-26.3.jar
 mods/puzzleslib-v26.3.19-mc26.3.x+fabric.jar
@@ -120,7 +121,7 @@ mods/particular-26.3-Fabric-1.6.3.jar
 mods/wakes-0.7.3+26.3.jar
 mods/baguettelib-26.3-Fabric-2.0.9.jar
 mods/studious-keybinds.jar
-mods/quest-wheel-1.7.6+26.3.jar
+mods/quest-wheel-1.8.0+26.3.jar
 mods/tru.e-ending-1.1.4d.jar
 mods/tooltrims-2.0.16+tt3.0.x+mc26.3.jar
 mods/BadOptimizations-3.0.3-26.1-4.jar

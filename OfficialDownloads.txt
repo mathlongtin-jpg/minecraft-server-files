@@ -66,3 +66,4 @@ mods/visuality-0.8.0+26.4.jar | 6ae9c92a8ee1b01fa41f9e691958150384471b4a | https
 mods/tru.e-ending-1.1.4d.jar | a8d71de002b99d9bec948199f0d9335bf348758d | https://cdn.modrinth.com/data/MCnBYP0b/versions/A6RPFMyf/tru.e-ending-1.1.4d.jar
 mods/icys-better-horses-2.5.1-fab-26.3.jar | cf53f81b379b9a4c4939937362d12ba70430b2cf | https://cdn.modrinth.com/data/XlUm5I57/versions/BfOHGMmM/icys-better-horses-2.5.1-fab-26.3.jar
 resourcepacks/Rays_Better_Sugarcane_v1.6.5.zip | 89500ee7998b3e9c739dc8a7242f3865a1251140 | https://cdn.modrinth.com/data/TpNvnvBO/versions/ROfmu4gk/Rays_Better_Sugarcane_v1.6.5.zip
+mods/profets_backpack-1.15.3.1-26.3-fabric.jar | 077f8ba72d5e72fcf9093729b3c199f98ba7527a | https://edge.forgecdn.net/files/10774/650/profets_backpack-1.15.3.1-26.3-fabric.jar
