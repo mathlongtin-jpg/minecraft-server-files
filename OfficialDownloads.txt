@@ -67,3 +67,19 @@ mods/tru.e-ending-1.1.4d.jar | a8d71de002b99d9bec948199f0d9335bf348758d | https:
 mods/icys-better-horses-2.5.1-fab-26.3.jar | cf53f81b379b9a4c4939937362d12ba70430b2cf | https://cdn.modrinth.com/data/XlUm5I57/versions/BfOHGMmM/icys-better-horses-2.5.1-fab-26.3.jar
 resourcepacks/Rays_Better_Sugarcane_v1.6.5.zip | 89500ee7998b3e9c739dc8a7242f3865a1251140 | https://cdn.modrinth.com/data/TpNvnvBO/versions/ROfmu4gk/Rays_Better_Sugarcane_v1.6.5.zip
 mods/profets_backpack-1.15.3.1-26.3-fabric.jar | 077f8ba72d5e72fcf9093729b3c199f98ba7527a | https://edge.forgecdn.net/files/10774/650/profets_backpack-1.15.3.1-26.3-fabric.jar
+mods/crawlondemand-26.2-26.x-1.3.6+fabric.jar | 175e07a9cb685dfbf274ad902ca0cbead4908afa | https://cdn.modrinth.com/data/wcXLQVhg/versions/HUibmsr8/crawlondemand-26.2-26.x-1.3.6%2Bfabric.jar
+mods/tinyskeletons-v26.3.0-mc26.3.x+fabric.jar | e8fc849579642ec12db261343e79e90e8f4b84b2 | https://cdn.modrinth.com/data/A2xcMSUn/versions/VfCM4oSk/tinyskeletons-v26.3.0-mc26.3.x%2Bfabric.jar
+mods/more-armor-trims-1.5.4.1-26.3.jar | 6570748113c887a944ff9178d9b8d173e7111539 | https://cdn.modrinth.com/data/FGNYBAJ6/versions/n9w7jzCV/more-armor-trims-1.5.4.1-26.3.jar
+mods/ResourcefulConfig-6.0.2.jar | c66b02799463e57baf8c9fa8979b2cf167e284b8 | https://cdn.modrinth.com/data/M1953qlQ/versions/t3odHyFJ/ResourcefulConfig-6.0.2.jar
+mods/ItemsDisplayed - v1.3-26.3.jar | 99d45ce509dcc0db4b2b82278ff5dc80212eeac1 | https://cdn.modrinth.com/data/Guh4HXen/versions/3krA6i3n/ItemsDisplayed%20-%20v1.3-26.3.jar
+mods/footsteps-trail 1.5.6 26.3-fabric.jar | cfb0d1b78368875860ce19a78b208e7606d35be9 | https://cdn.modrinth.com/data/gvzCipui/versions/W9Jm4UYO/footsteps-trail%201.5.6%2026.3-fabric.jar
+mods/real-arrow-tip-0.3.1+mc26.3.jar | a28b0b90a96059bd57bc822789b5ca05a4d8f1a2 | https://cdn.modrinth.com/data/vgVfk0m2/versions/x1c0Qtsm/real-arrow-tip-0.3.1%2Bmc26.3.jar
+mods/endrem-fabric-26.3-6.2.2.jar | 9be316fa0f9310c281f86c7bb558d851ee91fdb1 | https://cdn.modrinth.com/data/ZJTGwAND/versions/lw9DN2jy/endrem-fabric-26.3-6.2.2.jar
+mods/AdditionalBanners-fabric-MC26.3-26.3.0.1.jar | 9b573b90e69bef941f2e0204cbb15590fa4403b6 | https://cdn.modrinth.com/data/AVPTFuxC/versions/HSy0z50n/AdditionalBanners-fabric-MC26.3-26.3.0.1.jar
+mods/architectury-fabric-22.1.9.jar | 6f52cc4c9efb41ce16c6e7ed54897a4ed31e8470 | https://cdn.modrinth.com/data/lhGA9TYQ/versions/YfNEFRMS/architectury-fabric-22.1.9.jar
+mods/combat_roll-fabric-3.0.1+26.3.jar | 11bffd00fdb4b819589d6cbda6d5fa9521274036 | https://cdn.modrinth.com/data/wGKYL7st/versions/OuZGcMyV/combat_roll-fabric-3.0.1%2B26.3.jar
+mods/Bookshelf-fabric-MC26.3-26.3.0.4.jar | 750384db0add702afe90eb5405932f74d53f46fc | https://cdn.modrinth.com/data/uy4Cnpcm/versions/gXFicDKO/Bookshelf-fabric-MC26.3-26.3.0.4.jar
+mods/underground_village-fabric-3.1.3+26.3.jar | d1f23e29a049293d37216b191b5b0c93e4351b7d | https://cdn.modrinth.com/data/KmyhssPl/versions/neHepi9V/underground_village-fabric-3.1.3%2B26.3.jar
+mods/fish_of_thieves-mc26.3-v26.3.1.4-fabric.jar | 9fdeb95d34f3e8b85632a952f8e5007308e9d461 | https://cdn.modrinth.com/data/BzOTnuqM/versions/eXa0cOLj/fish_of_thieves-mc26.3-v26.3.1.4-fabric.jar
+mods/better_lib-fabric-26.3-3.0.0.jar | e0d7337f77d76479c9fe77daaae5ea8d489bd4a0 | https://cdn.modrinth.com/data/2x0ULgTj/versions/JzBq3Qme/better_lib-fabric-26.3-3.0.0.jar
+mods/betterarcheology-fabric-26.3-1.3.9.jar | 660c09b04c6fbed6c068683cdefab2473e0f1444 | https://cdn.modrinth.com/data/zCh7omyG/versions/WY4acAvi/betterarcheology-fabric-26.3-1.3.9.jar
