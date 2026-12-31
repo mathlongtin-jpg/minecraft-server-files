@@ -4,8 +4,9 @@ title Minecraft Granular Installer
 color 0A
 
 :: Launch PowerShell (Hidden execution logic)
-powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content '%~f0' | Out-String)"
-exit /b
+:: "exit" must stay on the same line: the script may replace this file while it runs.
+set "PLAY_BAT=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "iex (Get-Content -LiteralPath $env:PLAY_BAT | Out-String)" & exit /b
 #>
 
 # --- POWERSHELL STARTS HERE ---
@@ -15,6 +16,43 @@ $repoRawUrl = "https://raw.githubusercontent.com/mathlongtin-jpg/minecraft-serve
 $mcPath = "$env:APPDATA\.minecraft"
 # The progress bar makes large downloads many times slower.
 $ProgressPreference = "SilentlyContinue"
+
+# This installer's own version. Raise it by 1 with EVERY change to this file:
+# copies that players kept only replace themselves when the number is higher.
+$installerVersion = 2
+
+# 1b. SELF-UPDATE: a copy kept from earlier replaces itself with the newest one and goes on with that.
+$newInstaller = $null
+if (-not $env:PLAY_UPDATED) {
+    $updFile = "$env:TEMP\play-server-update-$PID.bat"
+    try {
+        Invoke-WebRequest -Uri "$repoRawUrl/docs/Play_Server.bat?t=$(Get-Date -UFormat %s)" -OutFile $updFile -UseBasicParsing -TimeoutSec 20
+        $updText = [System.IO.File]::ReadAllText($updFile)
+        $updMatch = [regex]::Match($updText, '(?m)^\$installerVersion = (\d+)')
+        if ($updMatch.Success -and [int]$updMatch.Groups[1].Value -gt $installerVersion) {
+            # Fails on a half or damaged download, so that one is never used.
+            if (-not $updText.StartsWith("<# :") -or -not $updText.TrimEnd().EndsWith('Read-Host "Press Enter to finish..."')) { throw "incomplete" }
+            [void][scriptblock]::Create($updText)
+            $newInstaller = $updText
+            try {
+                [System.IO.File]::WriteAllBytes($env:PLAY_BAT, [System.IO.File]::ReadAllBytes($updFile))
+                Write-Host "The installer updated itself to the newest version." -ForegroundColor Green
+            } catch {
+                Write-Host "Using the newest installer (this file itself could not be replaced)." -ForegroundColor Yellow
+            }
+        }
+    } catch {
+        $newInstaller = $null
+        Write-Host "Could not check for a newer installer; going on with this one." -ForegroundColor Yellow
+    }
+    if (Test-Path -LiteralPath $updFile) { Remove-Item -LiteralPath $updFile -Force -ErrorAction SilentlyContinue }
+}
+if ($newInstaller) {
+    $env:PLAY_UPDATED = "1"
+    Start-Sleep -Seconds 2
+    iex $newInstaller
+    exit
+}
 
 # Enable GUI elements
 Add-Type -AssemblyName System.Windows.Forms
