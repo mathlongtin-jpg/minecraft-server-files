@@ -88,7 +88,7 @@ mods/malilib-fabric-26.3-0.30.3.jar
 mods/mobchampions-26.3-fabric-1.0.2.1-FABRIC.jar
 mods/modmenu-21.0.3.jar
 mods/more-armor-trims-1.5.4.1-26.3.jar
-mods/morphquest-1.9.4+26.3.jar
+mods/morphquest-1.10.0+26.3.jar
 mods/naturalist-2.0.7-fabric-26.3.jar
 mods/olafsrelativeblocks-2.0.2+mc26.3.jar
 mods/paladins-fabric-3.1.4.1+26.3.jar
