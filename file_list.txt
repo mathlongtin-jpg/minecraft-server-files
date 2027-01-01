@@ -98,7 +98,7 @@ mods/punchy-3.2c-fabric-26.3.jar
 mods/punchy-moves-1.1-fabric-26.3.jar
 mods/punchy_puppies-2.0.5-fabric-26.3.jar
 mods/puzzleslib-v26.3.19-mc26.3.x+fabric.jar
-mods/quest-wheel-1.9.3+26.3.jar
+mods/quest-wheel-1.9.4+26.3.jar
 mods/ranged_weapon_api-fabric-4.0.0+26.3.jar
 mods/real-arrow-tip-0.3.1+mc26.3.jar
 mods/relics-fabric-1.4.1+26.3.jar
