@@ -101,7 +101,7 @@ mods/punchy-3.2c-fabric-26.3.jar
 mods/punchy-moves-1.1-fabric-26.3.jar
 mods/punchy_puppies-2.0.5-fabric-26.3.jar
 mods/puzzleslib-v26.3.19-mc26.3.x+fabric.jar
-mods/quest-wheel-1.11.0+26.3.jar
+mods/quest-wheel-1.11.1+26.3.jar
 mods/ranged_weapon_api-fabric-4.0.0+26.3.jar
 mods/real-arrow-tip-0.3.1+mc26.3.jar
 mods/relics-fabric-1.4.1+26.3.jar
@@ -165,3 +165,9 @@ shaderpacks/ComplementaryUnbound_r5.10.1.zip
 shaderpacks/Sildurs_Vibrant_Shaders_v2.03_Medium.zip
 shaderpacks/Solas_Shader_V3.9.zip
 shaderpacks/photon_v1.4.zip
+mods/friendsandfoes-fabric-5.0.9+mc26.3.jar
+mods/flowerymooblooms-fabric-3.0.4+mc26.3.jar
+mods/irisextra-fabric-1.0.0+26.3.jar
+mods/particle_core-0.3.3+fix1+26.2.jar
+mods/fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar
+mods/fzzy_config-0.7.7+fix3+26.3.jar
