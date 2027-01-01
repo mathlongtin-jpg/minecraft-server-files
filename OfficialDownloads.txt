@@ -1,6 +1,6 @@
 # Mods the installer downloads from their official Modrinth page instead of this repo.
 # file | sha1 | link
-mods/punchy-moves-1.1-fabric-26.3.jar | 89c2d1f6aee1fef738910ea527ec0afdb71814ab | https://cdn.modrinth.com/data/mzgtK8pY/versions/77iXryAs/punchy-moves-1.1-fabric-26.3.jar
+mods/punchy-moves-1.1.2-fabric-26.3.jar | 5c8e292343d120891a66ed4dd48ef7414c5c7119 | https://cdn.modrinth.com/data/mzgtK8pY/versions/UQ5MSlNL/punchy-moves-1.1.2-fabric-26.3.jar
 mods/walkers-fabric-8.4.0.jar | 9e1550eccfc0074fb3f22aa1ed8f58f766249830 | https://cdn.modrinth.com/data/Sr1HeD8z/versions/HvbPgzVk/walkers-fabric-8.4.0.jar
 mods/craftedcore-fabric-8.3.2.jar | 6ab7b2056415d4cbf2438c3e9694a06d6ebdefbf | https://cdn.modrinth.com/data/Dg7PHdkJ/versions/ODjzWSMO/craftedcore-fabric-8.3.2.jar
 mods/JustQuests-fabric-26.3-7.5.0.jar | 4c5bb5662c859a8b54fe1485ffdcc7288ca7eb7d | https://cdn.modrinth.com/data/dHVehhni/versions/BndhZu3b/JustQuests-fabric-26.3-7.5.0.jar
@@ -50,6 +50,7 @@ mods/weaponmaster_ydm-4.4.4-fabric.jar | 6e393e646f40e426851255f1673a26d64d4bf53
 mods/geckolib-fabric-26.3-5.5.7.jar | 064ad66ea62bcf3fd0e89a719843b1a06c81925c | https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar
 mods/bosses_of_mass_destruction-26.3-fabric-1.3.0.jar | a6bc12ae723af6ea740430dfc6ff1e360f6bae93 | https://mediafilez.forgecdn.net/files/10266/931/bosses_of_mass_destruction-26.3-fabric-1.3.0.jar
 resourcepacks/Actually_3D_Stuff-1.5.zip | f1a414190b379292602a3f01c0add6e733fe3849 | https://cdn.modrinth.com/data/405SacPR/versions/4V80raWR/Actually%203D%20Stuff.zip
+resourcepacks/Fluid_and_Foolish-1.0.2.zip | 018b1a144010ba1fe6f99591f87d9681274d4665 | https://cdn.modrinth.com/data/fQdwNxte/versions/I5GDSl0i/Fluid%20%26%20Foolish%201.0.2.zip
 resourcepacks/HyperPunchy-v2.8.zip | 13086519e82092678ef150513ac55f3e72a19a68 | https://cdn.modrinth.com/data/NVBMhec4/versions/kZtBCHN5/HyperPunchy-v2.8.zip
 resourcepacks/Drigo_3D_Lanterns_x_Punchy-1.1.0.zip | be467ad8ed1d7823e13c3d61361aa70ff74dd6aa | https://cdn.modrinth.com/data/X4S78Ho4/versions/QOcINZ2E/Drigo%203D%20Lantern%27s%20x%20Punchy.zip
 resourcepacks/RAYs_3D_Ladders_v2.5.zip | 2c9bc5c3dcc2955e8452c8abd7eac55a7ef56995 | https://cdn.modrinth.com/data/Uupo7yGf/versions/6ubKzVD3/RAYs_3D_Ladders_v2.5.zip
