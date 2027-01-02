@@ -81,7 +81,7 @@ mods/kj-foliage-fabric-26.3-2.0.0.jar
 mods/lambdynamiclights-4.13.1+26.3.jar
 mods/leavesbegone-v26.3.0-mc26.3.x+fabric.jar
 mods/levelz-fabric-2.1.0+26.3.jar
-mods/levelz-rpg-bridge-1.2.0+26.3.jar
+mods/levelz-rpg-bridge-1.3.0+26.3.jar
 mods/libz-fabric-1.3.0+26.3.jar
 mods/lithostitched-2.0.8-fabric-26.3.jar
 mods/malilib-fabric-26.3-0.30.3.jar
@@ -96,6 +96,7 @@ mods/particular-26.3-Fabric-1.6.3.jar
 mods/placeholder-api-3.2.0+26.3.jar
 mods/polytone-26.3-6.9.1-fabric.jar
 mods/profets_backpack-1.15.3.1-26.3-fabric.jar
+mods/vanilla_timber-2.4.36-26.3-fabric.jar
 mods/puffish_skills-0.19.2-26.3-fabric.jar
 mods/punchy-3.2c-fabric-26.3.jar
 mods/punchy-moves-1.1.2-fabric-26.3.jar
