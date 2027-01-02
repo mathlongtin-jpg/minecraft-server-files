@@ -94,3 +94,4 @@ mods/particle_core-0.3.3+fix1+26.2.jar | 1e04e1a40ea29c704c5ce008a8e737938a53a7f
 mods/fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar | 0f6486d270a42d8004139b593fee2367756a3b2b | https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar
 mods/fzzy_config-0.7.7+fix3+26.3.jar | 373b6365bb9f447d2810c151ec2f698ee789366f | https://cdn.modrinth.com/data/hYykXjDp/versions/YkOumqzV/fzzy_config-0.7.7%2Bfix3%2B26.3.jar
 mods/vanilla_timber-2.4.36-26.3-fabric.jar | 833b92272138cd84f9e7d8bf690ce832f2ff63bc | https://edge.forgecdn.net/files/10109/391/vanilla_timber-2.4.36-26.3-fabric.jar
+mods/slabbed-0.9.2-alpha+26.2-26.3.jar | 90a83243e253454e27236da30760afd52b6b146a | https://cdn.modrinth.com/data/5nraCxl9/versions/1brjD89V/slabbed-0.9.2-alpha%2B26.2-26.3.jar
