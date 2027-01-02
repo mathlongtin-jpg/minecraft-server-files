@@ -81,7 +81,7 @@ mods/kj-foliage-fabric-26.3-2.0.0.jar
 mods/lambdynamiclights-4.13.1+26.3.jar
 mods/leavesbegone-v26.3.0-mc26.3.x+fabric.jar
 mods/levelz-fabric-2.1.0+26.3.jar
-mods/levelz-rpg-bridge-1.1.0+26.3.jar
+mods/levelz-rpg-bridge-1.2.0+26.3.jar
 mods/libz-fabric-1.3.0+26.3.jar
 mods/lithostitched-2.0.8-fabric-26.3.jar
 mods/malilib-fabric-26.3-0.30.3.jar
